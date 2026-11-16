@@ -133,7 +133,7 @@ export const ContactPage: React.FC = () => {
             <div className="p-6 rounded-[14px] bg-white dark:bg-[#0E1F27] border border-[#C9DCE4] dark:border-[#1E3A47] flex flex-col gap-3.5 text-[13px] font-mono">
               <div className="flex items-center gap-3 text-[#3C4C57] dark:text-[#B9D3DC]">
                 <MapPin className="w-4 h-4 text-[#00708C] dark:text-[#00ADD8] flex-shrink-0" />
-                <span>{profile.location} (Open to Remote & Relocation)</span>
+                <span>Open to Remote & Relocation</span>
               </div>
               <div className="flex items-center gap-3 text-[#3C4C57] dark:text-[#B9D3DC]">
                 <Clock className="w-4 h-4 text-[#00708C] dark:text-[#00ADD8] flex-shrink-0" />

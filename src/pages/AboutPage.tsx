@@ -24,7 +24,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onSelectTech }) => {
             </h1>
             <div className="m-0 text-[17px] sm:text-[18px] leading-[1.65] text-[#3C4C57] dark:text-[#B9D3DC] space-y-4">
               <p>
-                I am a backend engineer from <strong>Kerala, India</strong>, focused on building reliable REST and gRPC services, concurrent workflows, and database-backed platforms in <strong>Go</strong> and <strong>Python</strong>.
+                I am a backend engineerfocused on building reliable REST and gRPC services, concurrent workflows, and database-backed platforms in <strong>Go</strong> and <strong>Python</strong>.
               </p>
               <p>
                 My path began in Electronics &amp; Communication Engineering (GGSIPU, Delhi), followed by financial account reconciliation, bookkeeping audits, and fraud investigation at <strong>NatWest Group</strong> (Jan 2019 – Feb 2022) and product compliance and risk mitigation at <strong>Amazon</strong> (Mar 2022 – Dec 2022). I went on to graduate on the President's and Dean's Honour Roll in Electronics &amp; Embedded Systems at <strong>Fanshawe College</strong>, Canada (PIC microcontrollers &amp; Embedded C; GPA 4.04 / 4.2), before transitioning into full-time backend engineering through <strong>Brototype</strong> (Aug 2025 – Present), where I was recognized as <strong>Overall Best Performer for June 2026</strong>.
