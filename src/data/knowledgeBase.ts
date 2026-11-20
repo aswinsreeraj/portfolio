@@ -11,7 +11,7 @@ export const knowledgeBase: FAQItem[] = [
     id: 'self-intro',
     triggers: ['tell me about yourself', 'introduce yourself', 'self intro', 'who are you', 'summary', 'executive summary'],
     question: "Tell me about yourself",
-    answer: "I'm Aswin Sreeraj, a backend engineer based in Kerala, India focused on Go microservices, transactional integrity, and distributed systems. I hold a B.Tech in ECE (GGSIPU), worked 3+ years at NatWest Group (Operations Analyst handling financial reconciliations and fraud investigation) and Amazon (Sr. Product Compliance Associate), and graduated on the President's & Dean's Honour Roll at Fanshawe College in Canada (GPA 4.04/4.2). Since August 2025, I've focused on Go & backend systems at Brototype (named Overall Best Performer for June 2026), building ARDA, EVNTX, and Tenome Micro.",
+    answer: "I'm Aswin Sreeraj, a backend engineer based in Kerala, India focused on Go microservices, transactional integrity, and distributed systems. I hold a B.Tech in ECE (GGSIPU), worked 3+ years at NatWest Group (Operations Analyst handling financial reconciliations and fraud investigation) and Amazon (Sr. Product Compliance Associate), and graduated on the President's & Dean's Honour Roll at Fanshawe College in Canada (GPA 4.04/4.2). Since August 2025, I've worked as a Full-Stack Software Engineering Intern at Brototype (named Overall Best Performer for June 2026), building ARDA, EVNTX, and Tenome Micro.",
     citations: ['profile · Overview', 'about · Roadmap']
   },
   {
@@ -46,8 +46,8 @@ export const knowledgeBase: FAQItem[] = [
     id: 'background-transition',
     triggers: ['background', 'education', 'how you got here', 'transition', 'brototype', 'embedded', 'fanshawe', 'amazon', 'natwest'],
     question: "What is your engineering journey and background?",
-    answer: "I graduated with a B.Tech in Electronics & Communication Engineering from GGSIPU Delhi, then worked as an Operations Analyst at NatWest Group (handling financial reconciliation and fraud investigation) and Senior Product Compliance Associate at Amazon. I then earned an Ontario College Graduate Certificate in Electronics & Embedded Systems from Fanshawe College in Canada (President's & Dean's Honour Roll, GPA 4.04/4.2). Returning to India, I enrolled in the ongoing Software Engineering Program (Go & Backend) at Brototype in August 2025, where I was recognized as Overall Best Performer for June 2026 and built ARDA, EVNTX, and Tenome Micro.",
-    citations: ['resume · Education', 'resume · Experience', 'about · Roadmap']
+    answer: "I graduated with a B.Tech in Electronics & Communication Engineering from GGSIPU Delhi, then worked as an Operations Analyst at NatWest Group (handling financial reconciliation and fraud investigation) and Senior Product Compliance Associate at Amazon. I then earned an Ontario College Graduate Certificate in Electronics & Embedded Systems from Fanshawe College in Canada (President's & Dean's Honour Roll, GPA 4.04/4.2). Returning to India, I transitioned into full-stack software engineering through an internship at Brototype (Aug 2025 – Present), where I engineered distributed backend services in Go, built full-stack applications in React & TypeScript, was recognized as Overall Best Performer for June 2026, and built ARDA, EVNTX, and Tenome Micro.",
+    citations: ['resume · Experience', 'about · Roadmap']
   },
   {
     id: 'concurrency-locks',

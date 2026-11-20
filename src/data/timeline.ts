@@ -32,18 +32,17 @@ export const timelineData: TimelineItem[] = [
   },
   {
     id: 'brototype',
-    type: 'EDUCATION',
+    type: 'EXPERIENCE',
     period: 'Aug 2025 – Present',
-    title: 'Software Engineering Program (Go & Backend)',
+    title: 'Full-Stack Software Engineering Intern (Go & React)',
     organization: 'Brototype',
-    location: 'Kerala, India',
-    summary: 'Ongoing intensive project-based program spanning Go backend systems, databases, Clean Architecture, React/TypeScript, Docker, Kubernetes, CI/CD, and microservices.',
+    location: 'Kochi, Kerala',
+    summary: 'Full-stack software engineering internship developing production-grade backend microservices and modern web interfaces, spanning AI agent governance, event ticketing, and distributed search systems.',
     details: [
-      'Engineered 3 flagship systems within Brototype: ARDA (Go + Python AI agent control plane & pgvector HNSW reliability gate), EVNTX (full-stack ticketing & escrow wallet platform), and Tenome Micro (4-service Go/gRPC/Kafka/Ollama/OTel platform).',
-      'Awarded Overall Best Performer for June 2026 for technical execution, architecture quality, and peer community contributions.',
-      'CS Foundations & DSA: Algorithmic array manipulation/optimization, and topics including trees, tries, heaps, graphs, DP, greedy, and bit manipulation.',
-      'Full-Stack & Go Backend Core: Progressed from HTML5/CSS3/Tailwind/JS and React (Router, Redux, Zustand, MobX, Vite) to Go concurrency (goroutines, channels, sync primitives), Gin + bcrypt session/cookie CRUD, Clean Architecture, design patterns, unit testing/mocks, and structured logging (slog/Zerolog/Zap).',
-      'Databases, Cloud & Distributed Systems: Practiced relational modeling, CTEs, window functions, triggers, isolation levels & row locking, EXPLAIN, sharding & MongoDB aggregations alongside GraphQL (gqlgen), Kafka/RabbitMQ/NATS, AWS (EC2/S3/RDS/IAM/VPC/Nginx), Jenkins/SonarQube/GitHub Actions, Docker, and Kubernetes (NGINX Gateway Fabric, HPA, PVCs, Helm, Prometheus/Grafana/OTel).'
+      'Developed three core projects spanning AI agent governance (ARDA), event ticketing and escrow wallets (EVNTX), and distributed search & web crawling (Tenome Micro).',
+      'Built high-throughput REST APIs with Go, Gin, and PostgreSQL, and developed responsive React and TypeScript interfaces with client-side routing, Redux state management, and form validation.',
+      'Wrote Go unit tests and automated CI checks with GitHub Actions; containerized Go services with Docker, deployed applications to AWS EC2, and practiced Jenkins pipelines and Kubernetes deployments.',
+      'Named Overall Best Performer in June 2026 for technical performance, systems architecture, and engineering community contribution.'
     ],
     skillsLabel: 'Picked up',
     skills: ['Go', 'PostgreSQL', 'pgvector', 'Docker', 'Kubernetes', 'Kafka', 'gRPC', 'React'],
