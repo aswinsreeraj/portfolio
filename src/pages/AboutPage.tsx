@@ -24,13 +24,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onSelectTech }) => {
             </h1>
             <div className="m-0 text-[17px] sm:text-[18px] leading-[1.65] text-[#3C4C57] dark:text-[#B9D3DC] space-y-4">
               <p>
-                I am a backend engineerfocused on building reliable REST and gRPC services, concurrent workflows, and database-backed platforms in <strong>Go</strong> and <strong>Python</strong>.
+                I am a backend engineer focused on building reliable REST and gRPC services, concurrent workflows, and database-backed platforms in <strong>Go</strong> and <strong>Python</strong>.
               </p>
               <p>
-                My path began in Electronics &amp; Communication Engineering (GGSIPU, Delhi), followed by financial account reconciliation, bookkeeping audits, and fraud investigation at <strong>NatWest Group</strong> (Jan 2019 – Feb 2022) and product compliance and risk mitigation at <strong>Amazon</strong> (Mar 2022 – Dec 2022). I went on to graduate on the President's and Dean's Honour Roll in Electronics &amp; Embedded Systems at <strong>Fanshawe College</strong>, Canada (PIC microcontrollers &amp; Embedded C; GPA 4.04 / 4.2), before transitioning into full-stack software engineering at <strong>Brototype</strong> (Aug 2025 – Present), where I engineered distributed backend services in Go, built full-stack applications in React &amp; TypeScript, and was recognized as <strong>Overall Best Performer for June 2026</strong>.
+                My path began in Electronics &amp; Communication Engineering (GGSIPU, Delhi), followed by financial account reconciliation, bookkeeping audits, and fraud investigation at <strong>NatWest Group</strong> (Jan 2019 – Feb 2022) and product compliance and risk mitigation at <strong>Amazon</strong> (Mar 2022 – Dec 2022). I went on to graduate on the President's and Dean's Honour Roll in Electronics &amp; Embedded Systems at <strong>Fanshawe College</strong>, Canada (PIC microcontrollers &amp; Embedded C; GPA 4.04 / 4.2), before transitioning into full-stack software engineering through the project-based Software Engineering Programme at <strong>Brototype</strong> (Aug 2025 – Present), where I engineered distributed backend services in Go, built full-stack applications in React &amp; TypeScript, and was recognized as <strong>Overall Best Performer for June 2026</strong>.
               </p>
               <p>
-                Within my projects, I focus on concurrency safety, escrow &amp; wallet integrity, fail-closed agent governance, and distributed observability—building <strong>ARDA</strong> (Temporal, Vault KV v2 BYOK, 10-step MCP ToolGateway &amp; pgvector HNSW gating), <strong>EVNTX</strong> (optimistic CAS reservations, FOR UPDATE escrow wallets &amp; automatic Razorpay refunds), and <strong>Tenome Micro</strong> (4-service Kafka claim-check, local Ollama &amp; OpenTelemetry stack).
+                Within my projects, I focus on concurrency safety, escrow &amp; wallet integrity, fail-closed agent governance, and distributed observability—building and deploying <strong>ARDA</strong> (Temporal, Vault KV v2 BYOK, 10-step MCP ToolGateway, pgvector HNSW gating, transactional outbox HITL review &amp; K3s/Argo CD), <strong>EVNTX</strong> (optimistic CAS reservations, FOR UPDATE escrow wallets &amp; automatic Razorpay refunds), and <strong>Tenome Micro</strong> (4-service Kafka claim-check, local Ollama &amp; OpenTelemetry stack).
               </p>
             </div>
           </div>
@@ -111,7 +111,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onSelectTech }) => {
                               ? 'bg-[#FDDD00] text-[#101820] border border-[#101820]'
                               : isNext
                                 ? 'border border-dashed border-[#3C4C57] text-[#3C4C57] dark:text-[#B9D3DC]'
-                                : item.type === 'EDUCATION'
+                                : item.type === 'EDUCATION' || item.type === 'TECHNICAL TRAINING'
                                   ? 'bg-[#E1F6FB] dark:bg-[#16303B] text-[#00536A] dark:text-[#00ADD8]'
                                   : 'bg-[#101820] dark:bg-white text-white dark:text-[#101820]'
                               }`}

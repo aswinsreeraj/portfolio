@@ -1,6 +1,6 @@
 export interface TimelineItem {
   id: string;
-  type: 'EDUCATION' | 'EXPERIENCE' | 'NOW' | 'NEXT';
+  type: 'EDUCATION' | 'EXPERIENCE' | 'TECHNICAL TRAINING' | 'NOW' | 'NEXT';
   period: string;
   title: string;
   organization: string;
@@ -32,17 +32,17 @@ export const timelineData: TimelineItem[] = [
   },
   {
     id: 'brototype',
-    type: 'EXPERIENCE',
+    type: 'TECHNICAL TRAINING',
     period: 'Aug 2025 – Present',
-    title: 'Full-Stack Software Engineering Intern (Go & React)',
+    title: 'Software Engineering Programme (Go & React)',
     organization: 'Brototype',
     location: 'Kochi, Kerala',
-    summary: 'Full-stack software engineering internship developing production-grade backend microservices and modern web interfaces, spanning AI agent governance, event ticketing, and distributed search systems.',
+    summary: 'Intensive, project-based software engineering programme focused on structured self-directed learning, practical application development, and weekly technical assessments.',
     details: [
-      'Developed three core projects spanning AI agent governance (ARDA), event ticketing and escrow wallets (EVNTX), and distributed search & web crawling (Tenome Micro).',
-      'Built high-throughput REST APIs with Go, Gin, and PostgreSQL, and developed responsive React and TypeScript interfaces with client-side routing, Redux state management, and form validation.',
-      'Wrote Go unit tests and automated CI checks with GitHub Actions; containerized Go services with Docker, deployed applications to AWS EC2, and practiced Jenkins pipelines and Kubernetes deployments.',
-      'Named Overall Best Performer in June 2026 for technical performance, systems architecture, and engineering community contribution.'
+      'Developed three flagship projects spanning AI agent governance (ARDA), event ticketing and escrow wallets (EVNTX), and distributed search & web crawling (Tenome Micro).',
+      'Built REST APIs with Go, Gin, and PostgreSQL and developed React and TypeScript interfaces, practicing client-side routing, Redux state management, and form validation.',
+      'Wrote Go unit tests and automated checks with GitHub Actions; containerized Go services with Docker, deployed applications to AWS EC2, and practiced Jenkins pipelines and Kubernetes deployments.',
+      'Named Overall Best Performer in June 2026 for technical performance and community contribution.'
     ],
     skillsLabel: 'Picked up',
     skills: ['Go', 'PostgreSQL', 'pgvector', 'Docker', 'Kubernetes', 'Kafka', 'gRPC', 'React'],

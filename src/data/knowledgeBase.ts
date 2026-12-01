@@ -11,21 +11,21 @@ export const knowledgeBase: FAQItem[] = [
     id: 'self-intro',
     triggers: ['tell me about yourself', 'introduce yourself', 'self intro', 'who are you', 'summary', 'executive summary'],
     question: "Tell me about yourself",
-    answer: "I'm Aswin Sreeraj, a backend engineer based in Kerala, India focused on Go microservices, transactional integrity, and distributed systems. I hold a B.Tech in ECE (GGSIPU), worked 3+ years at NatWest Group (Operations Analyst handling financial reconciliations and fraud investigation) and Amazon (Sr. Product Compliance Associate), and graduated on the President's & Dean's Honour Roll at Fanshawe College in Canada (GPA 4.04/4.2). Since August 2025, I've worked as a Full-Stack Software Engineering Intern at Brototype (named Overall Best Performer for June 2026), building ARDA, EVNTX, and Tenome Micro.",
+    answer: "I'm Aswin Sreeraj, a backend engineer based in Kerala, India focused on Go microservices, transactional integrity, and distributed systems. I hold a B.Tech in ECE (GGSIPU), worked 3+ years at NatWest Group (Operations Analyst handling financial reconciliations and fraud investigation) and Amazon (Sr. Product Compliance Associate), and graduated on the President's & Dean's Honour Roll at Fanshawe College in Canada (GPA 4.04/4.2). Since August 2025, I've trained in Go & full-stack software engineering at Brototype (named Overall Best Performer for June 2026), building and deploying ARDA, EVNTX, and Tenome Micro.",
     citations: ['profile · Overview', 'about · Roadmap']
   },
   {
     id: 'backend-fit',
     triggers: ['suitable for a backend', 'fit for a backend', 'why hire', 'backend developer role', 'backend engineer role', 'strengths'],
     question: "What makes you suitable for a Backend Developer role?",
-    answer: "I pair idiomatic Go systems engineering with 3+ years of operational audit and compliance rigor. Across ARDA, EVNTX, and Tenome Micro, I built Clean Architecture REST and gRPC services, hybrid concurrency controls (optimistic CAS + PostgreSQL FOR UPDATE wallets), bounded worker pools, fail-closed security gates (Vault KV v2, AES-256-GCM, HS256 JWT/RBAC, HMAC-SHA256 interop, SSRF guards), and durable event pipelines (Temporal, Kafka/Redpanda). Backed by 272 Go tests & 219 Python tests in ARDA plus `go test -race` and `pprof` tuning in EVNTX.",
+    answer: "I pair idiomatic Go systems engineering with 3+ years of operational audit and compliance rigor. Across ARDA, EVNTX, and Tenome Micro, I built Clean Architecture REST and gRPC services, hybrid concurrency controls (optimistic CAS + PostgreSQL FOR UPDATE wallets), bounded worker pools, fail-closed security gates (Vault KV v2, AES-256-GCM, HS256 JWT/RBAC, HMAC-SHA256 interop, SSRF guards), and durable event pipelines (Temporal, Redpanda transactional outbox, Kafka). Backed by 325 Python tests (79% coverage), 47 Vitest UI tests, Go checks across 23 ARDA packages, and K3s/Terraform/Argo CD deployment.",
     citations: ['skills · Technical Stack', 'arda · README', 'evntx · Architecture']
   },
   {
     id: 'what-built',
     triggers: ['what did you build', 'what have you built', 'projects', 'overview of projects', 'showcase'],
     question: "What did you build?",
-    answer: "I built ARDA (a multi-tenant AI agent control plane and governance platform across Go and Python using Temporal durable workflows, Vault KV v2 BYOK custody, 10-step MCP tool guardrails, and pgvector HNSW precedent gating), EVNTX (a multi-role event ticketing and escrow wallet platform with optimistic CAS reservations, FOR UPDATE ledgers, and late-capture Razorpay auto-refunds), and Tenome Micro (a 4-service event-driven Go platform combining Gin/gRPC, bounded crawl workers, SQLite/Dragonfly search, Kafka claim-check events, local Ollama inference, DLT retries, and full OpenTelemetry tracing).",
+    answer: "I built and deployed ARDA (a multi-tenant AI agent control plane across Go, Python, and React 19 with Temporal workflows, Vault KV v2 BYOK custody, 10-step MCP guardrails, pgvector HNSW precedent gating, transactional outbox HITL review with live WebSockets, OpenTelemetry observability, and K3s/Argo CD multi-cloud deployment), EVNTX (a multi-role ticketing & escrow wallet platform with optimistic CAS, FOR UPDATE ledgers, and Razorpay auto-refunds), and Tenome Micro (a 4-service Go/gRPC/Kafka/Ollama/OTel platform).",
     citations: ['resume · Projects', 'arda · README', 'evntx · README', 'tenome-micro · README']
   },
   {
@@ -39,15 +39,15 @@ export const knowledgeBase: FAQItem[] = [
     id: 'which-project-first',
     triggers: ['which project', 'read first', 'where to start', 'where should i start', 'how did you build your projects', 'best project', 'recommendation'],
     question: "Which project should I read first?",
-    answer: "If you're interested in AI infrastructure, governance, and durable orchestration, start with ARDA—it spans Go (Gateway, Registry, Temporal, Vault KV v2, 10-step ToolGateway/MCP) and Python (pgvector HNSW reliability gate and HMAC-verified Redpanda feedback pipeline). If you want to evaluate flash-sale concurrency and transactional ledgers, read EVNTX (Go Clean Architecture + React/TS), or inspect Tenome Micro for 4-service Go/gRPC/Kafka/Ollama microservices.",
+    answer: "Start with ARDA—it is deployed end-to-end across Go (Gateway, Registry, Temporal, Vault KV v2, 10-step ToolGateway/MCP, Human Review & transactional outbox), Python (pgvector HNSW reliability gate: 5.50 ms p95 @ 10k, 11.9× speedup @ 100k), React 19 Console, OpenTelemetry/Grafana observability, and multi-cloud K3s via Terraform/Ansible/Helm/Argo CD. If you want flash-sale concurrency and escrow ledgers, read EVNTX, or inspect Tenome Micro for Kafka claim-check microservices.",
     citations: ['projects · Overview', 'arda · Architecture', 'evntx · Architecture']
   },
   {
     id: 'background-transition',
     triggers: ['background', 'education', 'how you got here', 'transition', 'brototype', 'embedded', 'fanshawe', 'amazon', 'natwest'],
     question: "What is your engineering journey and background?",
-    answer: "I graduated with a B.Tech in Electronics & Communication Engineering from GGSIPU Delhi, then worked as an Operations Analyst at NatWest Group (handling financial reconciliation and fraud investigation) and Senior Product Compliance Associate at Amazon. I then earned an Ontario College Graduate Certificate in Electronics & Embedded Systems from Fanshawe College in Canada (President's & Dean's Honour Roll, GPA 4.04/4.2). Returning to India, I transitioned into full-stack software engineering through an internship at Brototype (Aug 2025 – Present), where I engineered distributed backend services in Go, built full-stack applications in React & TypeScript, was recognized as Overall Best Performer for June 2026, and built ARDA, EVNTX, and Tenome Micro.",
-    citations: ['resume · Experience', 'about · Roadmap']
+    answer: "I graduated with a B.Tech in Electronics & Communication Engineering from GGSIPU Delhi, then worked as an Operations Analyst at NatWest Group (handling financial reconciliation and fraud investigation) and Senior Product Compliance Associate at Amazon. I then earned an Ontario College Graduate Certificate in Electronics & Embedded Systems from Fanshawe College in Canada (President's & Dean's Honour Roll, GPA 4.04/4.2). Returning to India, I entered Brototype's project-based Software Engineering Programme (Go & React) in August 2025, where I was recognized as Overall Best Performer for June 2026 and built ARDA, EVNTX, and Tenome Micro.",
+    citations: ['resume · Technical Training', 'resume · Work Experience', 'about · Roadmap']
   },
   {
     id: 'concurrency-locks',
@@ -129,7 +129,7 @@ export function queryAssistant(userInput: string): {
   }
 
   return {
-    answer: "If it isn't in Aswin Sreeraj's resume or project docs, I say so instead of guessing. I can answer questions regarding his Go projects (ARDA, EVNTX, Tenome), his education at Brototype and Fanshawe College, his compliance experience at Amazon/NatWest, or his availability.",
+    answer: "If it isn't in Aswin Sreeraj's resume or project docs, I say so instead of guessing. I can answer questions regarding his Go projects (ARDA, EVNTX, Tenome), his technical training at Brototype, his education at Fanshawe College, his compliance experience at Amazon/NatWest, or his availability.",
     citations: ['resume · Scope Verification']
   };
 }

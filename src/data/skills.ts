@@ -58,20 +58,20 @@ export const skillsData: TechSkill[] = [
   {
     id: 'python',
     name: 'Python',
-    aliases: ['py', 'asyncio', 'python3'],
+    aliases: ['py', 'asyncio', 'python3', 'sqlalchemy', 'alembic', 'pytest'],
     category: 'Backend & APIs',
     tier: 'Comfortable',
     summary: 'Async microservices, embedding pipelines, vector retrieval, and calibration evaluation.',
     whatBuilt:
-      'Built `arda-reliability-service`—an async Python 3.15 hexagonal service hosting BAAI/bge-small-en-v1.5 embeddings, pgvector HNSW retrieval over gRPC, and an aiokafka feedback consumer.',
+      'Built `arda-reliability-service`—an async Python 3.15 hexagonal service hosting BAAI/bge-small-en-v1.5 embeddings, SQLAlchemy + Alembic migrations, pgvector HNSW retrieval over gRPC, an aiokafka feedback consumer, and 325 passing pytest specs (79% coverage).',
     usedInProjects: [
       { id: 'arda', name: 'ARDA (Reliability Service)', roleInProject: 'Hexagonal domain/application core, async gRPC gate, BGE embeddings & Redpanda consumer' }
     ],
     concepts: [
-      'Hexagonal Architecture isolating scoring/decision domain from asyncpg & grpcio adapters',
+      'Hexagonal Architecture isolating scoring/decision domain from asyncpg, SQLAlchemy & grpcio adapters',
       'asyncio task management, ThreadPoolExecutor offloading, and clean shutdown disposal',
       'SentenceTransformer inference, NumPy cosine math & scikit-learn Platt/Isotonic diagnostics',
-      'Static typing with mypy, ruff formatting, and SQLAlchemy async sessions'
+      'Static typing with mypy, ruff formatting, Alembic migrations, and pytest coverage suites'
     ]
   },
   {
@@ -177,13 +177,13 @@ export const skillsData: TechSkill[] = [
   },
   {
     id: 'knn-retrieval',
-    name: 'kNN & Semantic Retrieval',
-    aliases: ['knn', 'k-nn', 'k nearest neighbors', 'nearest neighbors', 'embeddings', 'sentence-transformers', 'baai/bge-small-en-v1.5', 'cosine similarity', 'vector retrieval'],
+    name: 'kNN, RAG & Semantic Retrieval',
+    aliases: ['knn', 'k-nn', 'k nearest neighbors', 'nearest neighbors', 'embeddings', 'rag', 'retrieval-augmented generation', 'sentence-transformers', 'baai/bge-small-en-v1.5', 'cosine similarity', 'vector retrieval'],
     category: 'AI, ML & Agentic Systems',
     tier: 'Comfortable',
-    summary: 'Sentence-transformer embeddings, cosine precedent search, and decomposed confidence scoring.',
+    summary: 'Sentence-transformer embeddings, RAG / cosine precedent search, and decomposed confidence scoring.',
     whatBuilt:
-      'Implemented the semantic kNN retrieval engine in `arda-reliability-service` embedding strictly factual `case_description` text via `BAAI/bge-small-en-v1.5` (384-d), retrieving top-k cosine neighbors, and scoring `Agreement × Density × Coverage`.',
+      'Implemented the semantic kNN retrieval engine in `arda-reliability-service` embedding strictly factual `case_description` text via `BAAI/bge-small-en-v1.5` (384-d), retrieving top-k cosine neighbors (`5.50 ms p95` @ 10k, `11.9x` speedup @ 100k), and scoring `Agreement × Density × Coverage`.',
     usedInProjects: [
       { id: 'arda', name: 'ARDA (Reliability Service)', roleInProject: '384-d `BAAI/bge-small-en-v1.5` embeddings, top-k cosine search & multiplicative reliability scoring' }
     ],
@@ -287,7 +287,7 @@ export const skillsData: TechSkill[] = [
     tier: 'Comfortable',
     summary: 'In-database HNSW cosine retrieval and filtered multi-tenant vector scans.',
     whatBuilt:
-      'Implemented `reference_examples` (`Vector(384)`, `m=16, ef_construction=64`) in ARDA Reliability Service with `SET LOCAL hnsw.iterative_scan = strict_order` to fix multi-tenant filtered recall truncation.',
+      'Implemented `reference_examples` (`Vector(384)`, `m=16, ef_construction=64`) in ARDA Reliability Service with `SET LOCAL hnsw.iterative_scan = strict_order`, benchmarked at `5.50 ms p95` / `243.2 QPS` (`6.9x`, `394.7 QPS` @ 10 workers) on 10k vectors and `11.43 ms p50` (`11.9x`) on 100k vectors.',
     usedInProjects: [
       { id: 'arda', name: 'ARDA (Reliability Service)', roleInProject: 'Tenant-scoped HNSW cosine retrieval, twin CV & multiplicative Agreement×Density×Coverage scoring' }
     ],
@@ -343,15 +343,15 @@ export const skillsData: TechSkill[] = [
   {
     id: 'kafka-redpanda',
     name: 'Apache Kafka & Redpanda',
-    aliases: ['kafka', 'redpanda', 'apache kafka', 'aiokafka'],
+    aliases: ['kafka', 'redpanda', 'apache kafka', 'aiokafka', 'transactional outbox', 'outbox'],
     category: 'Messaging & Workflows',
     tier: 'Comfortable',
-    summary: 'Event choreography, claim-check payloads, retries, and dead-letter topics.',
+    summary: 'Event choreography, transactional outbox publishing, claim-check payloads, and DLTs.',
     whatBuilt:
-      'Engineered Tenome Micro\'s Kafka KRaft event pipeline (`page-processed` -> `summary-generated` -> `summary-generated-dlt`) and ARDA Reliability Service\'s `aiokafka` consumer on `arda.human-resolutions.v1`.',
+      'Engineered ARDA\'s transactional `OutboxRelay` publishing HMAC-SHA256 resolutions to Redpanda (`arda.human-resolutions.v1`) alongside the `aiokafka` precedent consumer and Tenome Micro\'s Kafka KRaft claim-check pipeline (`page-processed` -> `summary-generated` -> DLT).',
     usedInProjects: [
-      { id: 'tenome', name: 'Tenome Micro', roleInProject: 'Claim-check `PageIndexedEvent`, W3C `traceparent` headers & ±20% jittered retry DLT consumer' },
-      { id: 'arda', name: 'ARDA (Reliability Service)', roleInProject: 'Verified `aiokafka` feedback consumer with conflict quarantine & synchronous DLQ commit guard' }
+      { id: 'arda', name: 'ARDA', roleInProject: 'Transactional OutboxRelay + verified aiokafka feedback consumer with conflict quarantine & DLQ' },
+      { id: 'tenome', name: 'Tenome Micro', roleInProject: 'Claim-check `PageIndexedEvent`, W3C `traceparent` headers & ±20% jittered retry DLT consumer' }
     ],
     concepts: [
       'Claim-check messaging keeping heavy HTML/text payloads out of Kafka topics',
@@ -404,15 +404,15 @@ export const skillsData: TechSkill[] = [
   },
   {
     id: 'testing-profiling',
-    name: 'Testing, -race & pprof',
-    aliases: ['testing', 'benchmarks', 'pprof', 'ci'],
+    name: 'Testing, Vitest, -race & pprof',
+    aliases: ['testing', 'vitest', 'pytest', 'benchmarks', 'pprof', 'ci'],
     category: 'Security & Testing',
     tier: 'Daily',
-    summary: 'Unit, integration, and E2E test suites alongside `-race` checks and `pprof` profiling.',
+    summary: 'Go, Python, and React unit/integration suites alongside `-race` checks and `pprof` profiling.',
     whatBuilt:
-      'Authored 272 Go test/benchmark funcs + 219 Python pytest cases across ARDA & Reliability Service, plus EVNTX mock unit tests, live Postgres integration/E2E suites, and `pprof`-driven DB/cache tuning.',
+      'Authored 325 Python pytest cases (79% coverage), 47 React/Vitest specs across 5 suites, and Go tests across 23 service packages in ARDA (including Temporal crash recovery & tenant isolation), plus EVNTX `-race` unit/Postgres integration tests and `pprof` tuning.',
     usedInProjects: [
-      { id: 'arda', name: 'ARDA', roleInProject: '272 Go tests/benchmarks (`bufconn`, Temporal suite) + 219 Python pytest specs + HNSW benchmarks' },
+      { id: 'arda', name: 'ARDA', roleInProject: '23 Go service packages (`bufconn`, Temporal recovery) + 325 Python pytest + 47 Vitest specs + 10k/100k HNSW benchmarks' },
       { id: 'evntx', name: 'EVNTX', roleInProject: 'Unit `-race` tests (6/6 pass), Postgres integration/E2E tests & `pprof` optimization' }
     ],
     concepts: [
@@ -446,21 +446,21 @@ export const skillsData: TechSkill[] = [
   },
   {
     id: 'kubernetes',
-    name: 'Kubernetes & Helm',
-    aliases: ['kubernetes', 'k8s', 'helm', 'nginx gateway fabric', 'hpa'],
+    name: 'Kubernetes (k3d, K3s) & Helm',
+    aliases: ['kubernetes', 'k8s', 'k3d', 'k3s', 'helm', 'argocd', 'argo cd', 'nginx gateway fabric', 'hpa', 'wireguard'],
     category: 'Cloud, K8s & OTel',
     tier: 'Comfortable',
-    summary: 'Kubernetes workloads, NGINX Gateway routes, PVCs, HPAs, and Helm packaging.',
+    summary: 'Multi-cloud K3s & local k3d clusters, Helm charts, Argo CD GitOps, PVCs, and HPAs.',
     whatBuilt:
-      'Authored Minikube/K8s manifests (`gateway.yaml`, `infra.yaml`, `ollama.yaml`, `pvcs.yaml`, `hpa.yaml`, `servicemonitors.yaml`) and a Helm chart for `tenome-gateway`; designed ARDA\'s stateless Kubernetes HPA scaling blueprint.',
+      'Deployed ARDA locally on `k3d` and across AWS, Google Cloud, and Oracle Cloud with `K3s` server/worker nodes networked over `WireGuard`, packaged via `Helm` and continuously delivered via `Argo CD`; also authored Tenome Micro Kubernetes manifests, `ServiceMonitor`s, and NGINX Gateway Fabric routes.',
     usedInProjects: [
-      { id: 'tenome', name: 'Tenome Micro', roleInProject: 'NGINX Gateway Fabric HTTPRoute, Helm chart, 20Gi Ollama PVC, KRaft infra & ServiceMonitors' },
-      { id: 'arda', name: 'ARDA', roleInProject: 'Target stateless Kubernetes HPA isolation plan separating Go pods from Python vector pods' }
+      { id: 'arda', name: 'ARDA', roleInProject: 'Deployed on k3d (local) & multi-cloud K3s mesh over WireGuard via Helm & Argo CD' },
+      { id: 'tenome', name: 'Tenome Micro', roleInProject: 'NGINX Gateway Fabric HTTPRoute, Helm chart, 20Gi Ollama PVC, KRaft infra & ServiceMonitors' }
     ],
     concepts: [
-      'NGINX Gateway Fabric (`Gateway` / `HTTPRoute`), CoreDNS & ConfigMap/Secret injection',
-      'PersistentVolumeClaims (`20Gi` Ollama weights, SQLite storage) & `ReadWriteOnce` HPA trade-offs',
-      'Helm Charts (`Chart.yaml`, `values.yaml`, `_helpers.tpl`) & Minikube cluster debugging'
+      'Local k3d & multi-cloud K3s clusters joined securely via WireGuard mesh networking',
+      'Helm Charts (`Chart.yaml`, `values.yaml`, `_helpers.tpl`) and Argo CD GitOps delivery',
+      'NGINX Gateway Fabric (`Gateway` / `HTTPRoute`), PersistentVolumeClaims & HPA trade-offs'
     ]
   },
   {
@@ -469,36 +469,38 @@ export const skillsData: TechSkill[] = [
     aliases: ['opentelemetry', 'otel', 'prometheus', 'grafana', 'tempo', 'loki', 'alloy'],
     category: 'Cloud, K8s & OTel',
     tier: 'Comfortable',
-    summary: 'Distributed tracing across HTTP, gRPC, and Kafka into Tempo, Loki & Grafana.',
+    summary: 'Distributed tracing across UI, HTTP, gRPC, Temporal, and Kafka into Tempo, Loki & Grafana.',
     whatBuilt:
-      'Instrumented Tenome Micro end-to-end with `otelgin`, `otelgrpc`, `otelhttp`, `otlptracehttp` (:4318), custom Kafka `traceparent` headers, Zap JSON log correlation via Grafana Alloy -> Loki, Tempo service-graphs & Prometheus scrapes.',
+      'Instrumented both ARDA and Tenome Micro end-to-end with W3C `traceparent` headers across React (`generateTraceContext`), Go (`otelhttp`, `otelgrpc`, `NewTemporalTracingInterceptor`), Python (`TraceContextTextMapPropagator`), and Kafka/Redpanda—feeding Prometheus, Tempo, Grafana Alloy -> Loki, and 3 provisioned Grafana dashboards.',
     usedInProjects: [
+      { id: 'arda', name: 'ARDA', roleInProject: 'W3C TraceContext (React -> Go -> Temporal -> Python), 3 Grafana dashboards, Tempo-Loki Alloy correlation & Prometheus' },
       { id: 'tenome', name: 'Tenome Micro', roleInProject: 'Full OTel tracing (`otelgin` -> `otelgrpc` -> Kafka -> `otelhttp`) + Tempo/Prometheus/Loki/Alloy stack' },
       { id: 'evntx', name: 'EVNTX', roleInProject: '`zerolog` structured failure logging (`status >= 400`) & `/debug/pprof` HTTP profiling' }
     ],
     concepts: [
-      'W3C `TraceContext`/`Baggage` propagation across HTTP, gRPC metadata & Kafka headers',
-      'Log-to-trace correlation linking structured Zap/Zerolog JSON `TraceID` fields to Tempo spans',
-      'Prometheus RED metrics, `ServiceMonitor` CRDs & span-metrics/service-graph processors'
+      'W3C `TraceContext`/`Baggage` propagation across browsers, HTTP, gRPC, Temporal & Kafka headers',
+      'Bidirectional log-to-trace correlation via Grafana Alloy -> Loki & Tempo service-graphs',
+      'Prometheus RED metrics, `ServiceMonitor` scrapes & embedded Grafana operations dashboards'
     ]
   },
   {
     id: 'aws-cicd',
-    name: 'AWS & CI/CD Pipelines',
-    aliases: ['aws', 'aws s3', 'ec2', 'github actions', 'ci/cd', 'jenkins'],
+    name: 'Multi-Cloud, Terraform, Ansible & CI/CD',
+    aliases: ['aws', 'aws s3', 'ec2', 'aurora', 'google cloud', 'gcp', 'oracle cloud', 'oci', 'terraform', 'ansible', 'github actions', 'ci/cd', 'jenkins'],
     category: 'Cloud, K8s & OTel',
     tier: 'Comfortable',
-    summary: 'AWS S3 storage integration, EC2 container deploys, and automated GitHub Actions.',
+    summary: 'AWS/GCP/Oracle Cloud provisioning with Terraform & Ansible alongside GitHub Actions & Argo CD.',
     whatBuilt:
-      'Integrated pluggable AWS SDK v2 S3 storage + GitHub Actions test/Docker/EC2 deploy workflows in EVNTX and Docker/Helm pipelines in Tenome Micro (alongside Jenkins/SonarQube training at Brototype).',
+      'Provisioned ARDA multi-cloud K3s infrastructure with Terraform and Ansible across AWS (EC2, S3, Aurora), Google Cloud, and Oracle Cloud using GitHub Actions CI + Argo CD; integrated AWS SDK v2 S3 storage + EC2 deploy workflows in EVNTX and Helm pipelines in Tenome Micro.',
     usedInProjects: [
+      { id: 'arda', name: 'ARDA', roleInProject: 'Terraform infra provisioning, Ansible node config, WireGuard mesh, GitHub Actions CI & Argo CD' },
       { id: 'evntx', name: 'EVNTX', roleInProject: 'AWS S3 `Uploader` interface (`internal/infrastructure/storage`), GitHub Actions (`tests.yml`, `docker.yml`, `deploy.yml`)' },
       { id: 'tenome', name: 'Tenome Micro', roleInProject: 'CI workflows (`deploy.yml`, `production-deploy.yml`) building multi-service images & Helm charts' }
     ],
     concepts: [
-      'Pluggable AWS S3 SDK v2 storage adapters with graceful local filesystem fallback',
-      'Automated test pipelines with ephemeral PostgreSQL containers in GitHub Actions',
-      'Container image publishing, EC2 deployment automation, EC2/VPC/IAM/Nginx & Jenkins concepts'
+      'Declarative multi-cloud VM & network provisioning with Terraform, Ansible & WireGuard',
+      'GitHub Actions test/build automation paired with Argo CD GitOps continuous delivery',
+      'AWS S3 SDK v2 adapters, EC2/Aurora deployment, and Jenkins CI pipeline foundations'
     ]
   },
 
@@ -506,13 +508,14 @@ export const skillsData: TechSkill[] = [
   {
     id: 'react-ts',
     name: 'React & TypeScript',
-    aliases: ['react', 'typescript', 'tanstack query', 'zustand', 'tailwind'],
+    aliases: ['react', 'typescript', 'tanstack query', 'zustand', 'redux', 'tailwind'],
     category: 'Frontend',
     tier: 'Comfortable',
-    summary: 'Modular SPAs with TanStack Query and Zustand paired cleanly to Go REST APIs.',
+    summary: 'Modular SPAs with TanStack Query and Zustand paired cleanly to Go REST & WebSocket APIs.',
     whatBuilt:
-      'Built EVNTX\'s React 19 + TypeScript 5.9 SPA (TanStack Query, Zustand, Axios 401 refresh interceptor, Razorpay checkout, Recharts funnels, `html5-qrcode` scanner) on Vercel plus this portfolio.',
+      'Built ARDA\'s 4-role Operations Console (`arda-frontend`: React 19, TypeScript, TanStack Query v5, Zustand, WebSocket live review queue, embedded Grafana, 47 Vitest tests) and EVNTX\'s React 19 + TypeScript ticketing SPA (Razorpay checkout, Recharts funnels, `html5-qrcode`) plus this portfolio.',
     usedInProjects: [
+      { id: 'arda', name: 'ARDA (Operations Console)', roleInProject: '4-role RBAC console (/platform, /org, /agents, /reviews) with live WS updates, OTel tracing & 47 Vitest specs' },
       { id: 'evntx', name: 'EVNTX', roleInProject: 'Feature-modular Attendee/Organizer/Admin React 19 + TypeScript SPA' }
     ],
     concepts: [

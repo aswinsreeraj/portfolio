@@ -13,17 +13,17 @@ const INTRO_QUESTIONS: IntroQuestion[] = [
   {
     question: "Tell me about yourself",
     answer:
-      "I'm a backend engineer from Kerala, India specializing in Go microservices, transactional data integrity, and distributed systems. My path started with a B.Tech in ECE (GGSIPU), followed by 3+ years as an Operations Analyst at NatWest Group (account reconciliation & fraud investigation) and Sr. Product Compliance Associate at Amazon (SOP risk classification), before graduating on the Honour Roll at Fanshawe College in Canada (GPA 4.04/4.2). Since August 2025, I've focused on Go & backend engineering at Brototype (June 2026 Overall Best Performer), building ARDA, EVNTX, and Tenome Micro.",
+      "I'm a backend engineer from Kerala, India specializing in Go microservices, transactional data integrity, and distributed systems. My path started with a B.Tech in ECE (GGSIPU), followed by 3+ years as an Operations Analyst at NatWest Group (account reconciliation & fraud investigation) and Sr. Product Compliance Associate at Amazon (SOP risk classification), before graduating on the Honour Roll at Fanshawe College in Canada (GPA 4.04/4.2). Since August 2025, I've focused on Go & full-stack engineering in Brototype's Software Engineering Programme (June 2026 Overall Best Performer), building ARDA, EVNTX, and Tenome Micro.",
   },
   {
     question: "What makes you suitable for a Backend Developer role?",
     answer:
-      "I combine idiomatic Go architecture with enterprise audit and risk discipline. Across EVNTX, ARDA, and Tenome Micro, I built Clean Architecture REST/gRPC APIs, concurrency-safe locking (optimistic CAS + PostgreSQL FOR UPDATE wallets), bounded worker pools, fail-closed security gates (Vault KV v2, AES-256-GCM, HS256 JWT/RBAC, HMAC-SHA256 interop, SSRF guards), and durable event workflows (Temporal & Kafka/Redpanda). Backed by verifiable suites—272 Go tests & 219 Python tests in ARDA plus -race verification and pprof DB tuning in EVNTX.",
+      "I combine idiomatic Go architecture with enterprise audit and risk discipline. Across ARDA, EVNTX, and Tenome Micro, I built Clean Architecture REST/gRPC APIs, concurrency-safe locking (optimistic CAS + PostgreSQL FOR UPDATE wallets), bounded worker pools, fail-closed security gates (Vault KV v2, AES-256-GCM, HS256 JWT/RBAC, HMAC-SHA256 interop, SSRF guards), and durable event workflows (Temporal, Redpanda transactional outbox, & Kafka). Backed by 325 Python tests, 47 React/Vitest specs, and Go checks across 23 service packages in ARDA, plus multi-cloud K3s/Terraform/Argo CD deployment.",
   },
   {
     question: "What are your flagship projects and what real-world problems do they solve?",
     answer:
-      "ARDA tackles autonomous AI agent reliability in high-stakes domains through durable Temporal workflows, Vault BYOK credential custody, and deterministic pgvector guardrails. EVNTX solves ticket overselling, concurrency conflicts, and financial transaction integrity using optimistic locking, row-level locks, and multi-party escrow ledgers. Tenome Micro explores scalable distributed systems, decoupling concurrent web crawling, Kafka event streams, and local LLM summarization across gRPC services.",
+      "ARDA is a deployed multi-tenant AI agent governance platform solving agent safety and auditability via durable Temporal workflows, Vault BYOK custody, 10-step MCP guardrails, pgvector HNSW gating, and a live Human Review queue over a transactional outbox. EVNTX solves ticket overselling and financial integrity using optimistic CAS, row-level locks, and multi-party escrow ledgers. Tenome Micro decouples concurrent web crawling, Kafka claim-check streams, and local LLM summarization across gRPC services.",
   },
   {
     question:

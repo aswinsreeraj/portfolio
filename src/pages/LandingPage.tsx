@@ -34,7 +34,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     'AWS',
     'OpenTelemetry',
     'Gin',
-    'AWS',
+    'pgvector',
     'MCP',
     'React',
     'Grafana'

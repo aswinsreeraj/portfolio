@@ -3,7 +3,7 @@ export interface ProjectData {
   number: string; // e.g. "PROJECT 01"
   name: string;
   tagline: string;
-  status: 'In Progress' | 'Completed' | 'Learning Project';
+  status: 'In Progress' | 'Completed' | 'Deployed' | 'Learning Project';
   shortDescription: string;
   technologies: string[];
   githubUrl: string;
@@ -70,11 +70,15 @@ export const projectsData: ProjectData[] = [
     number: 'PROJECT 01',
     name: 'ARDA',
     tagline: 'Auditable, Reliable, Durable Agents Platform',
-    status: 'In Progress',
-    shortDescription: 'A polyglot multi-tenant control plane and governance platform (Go + Python) that runs configurable LLM agents inside bounded execution loops, enforces 10-step MCP tool guardrails and Vault BYOK custody, and gates autonomous decisions using pgvector historical precedent.',
-    technologies: ['Go', 'Python', 'PostgreSQL', 'pgvector', 'Temporal', 'gRPC', 'Redpanda', 'Vault', 'MCP'],
-    githubUrl: 'https://github.com/aswinsreeraj/arda',
+    status: 'Deployed',
+    shortDescription: 'A polyglot multi-tenant control plane, reliability gate, and React operations console (Go + Python + React 19) that executes AI agents inside durable Temporal workflows, enforces 10-step MCP tool guardrails and Vault BYOK custody, scores decisions via pgvector HNSW precedent retrieval, and pauses for human review over a transactional outbox and live WebSockets.',
+    technologies: ['Go', 'Python', 'PostgreSQL', 'pgvector', 'Temporal', 'gRPC', 'Redpanda', 'Vault', 'MCP', 'React', 'Kubernetes', 'OpenTelemetry'],
+    githubUrl: 'https://github.com/aswinsreeraj/arda-platform',
     repositories: [
+      {
+        label: 'Platform: arda-platform (Umbrella)',
+        url: 'https://github.com/aswinsreeraj/arda-platform'
+      },
       {
         label: 'Source: arda (Go Control Plane)',
         url: 'https://github.com/aswinsreeraj/arda'
@@ -82,139 +86,155 @@ export const projectsData: ProjectData[] = [
       {
         label: 'Source: arda-reliability-service (Python)',
         url: 'https://github.com/aswinsreeraj/arda-reliability-service'
+      },
+      {
+        label: 'Source: arda-frontend (React 19 UI)',
+        url: 'https://github.com/aswinsreeraj/arda-frontend'
       }
     ],
     videoUrl: '/projects/arda.mp4',
     screenshotUrl: '/projects/arda-communication.jpg',
     screenshotFit: 'cover',
     screenshotBg: 'light',
-    screenshotLabel: 'control plane · guardrails & vector gate',
+    screenshotLabel: 'control plane · guardrails, vector gate & hitl',
     gallery: [
       {
         src: '/projects/arda-communication.jpg',
         title: 'Service Communication & Trust Boundaries',
         badge: 'System Architecture',
-        caption: 'Fig. 1 · Multi-service communication topology across the API Gateway (REST/WS), Agent Registry & Execution Plane, 10-step Tool Gateway / MCP Connection Manager, pgvector Reliability Service (gRPC), Temporal workflows, HashiCorp Vault, and Redpanda event streams.'
+        caption: 'Fig. 1 · Multi-service communication topology across the React 19 Operations Console, API Gateway (REST/WebSocket), Agent Registry & Execution Plane, 10-step Tool Gateway / MCP Connection Manager, pgvector Reliability Service (gRPC), Temporal durable workflows, HashiCorp Vault KV v2, and Redpanda transactional outbox streams.'
       },
       {
         src: '/projects/arda-scalability.jpg',
-        title: 'Scalability & Workload Isolation Plan',
-        badge: 'Scalability Blueprint',
-        caption: 'Fig. 2 · Planned Kubernetes horizontal scaling blueprint isolating I/O-bound Go control/execution pods from CPU/embedding-bound Reliability workers, read-replicated PostgreSQL + HNSW retrieval, partitioned Redpanda consumers, and Redis rate-limiting state.'
+        title: 'Multi-Cloud Deployment & Scaling Topology',
+        badge: 'Deployment & Scale',
+        caption: 'Fig. 2 · Kubernetes deployment and scaling architecture isolating I/O-bound Go control/execution pods from embedding-bound Python Reliability workers across k3d (local) and multi-cloud K3s clusters (AWS, GCP, Oracle Cloud over WireGuard) via Helm, Terraform, Ansible, and Argo CD.'
       }
     ],
     metrics: [
-      { label: 'PGVECTOR HNSW (N=10K)', value: '0.75 ms DB' },
+      { label: 'PGVECTOR HNSW (10K / 100K)', value: '5.50 ms p95 · 11.9×' },
       { label: 'TOOL GATEWAY WRITE', value: '98.9 µs' },
-      { label: 'AUTOMATED TESTS', value: '491 specs' }
+      { label: 'VERIFIED TEST SUITES', value: '325 Py · 47 UI · 23 Go' }
     ],
-    overview: 'ARDA (Auditable, Reliable, Durable Agents) separates deterministic governance from probabilistic LLM reasoning across two dedicated repositories: a Go control plane and execution engine (arda) paired with a hexagonal Python reliability microservice (arda-reliability-service). Tenants author versioned agent snapshots locked by PostgreSQL immutability triggers, store BYOK LLM and MCP credentials exclusively in HashiCorp Vault KV v2, and execute agents across Temporal durable workflows (async) or realtime sync paths under bounded token/iteration budgets, custom Draft-07 schema checks, 10-step Tool Gateway guardrails, and pgvector HNSW precedent gating.',
-    constraints: 'Tenant isolation strips client-supplied X-Tenant-ID headers at Gateway/Execution ingress and re-verifies JWT claims on gRPC metadata and Vault KV v2 paths. Plaintext secrets are rejected at Registry validation and masked ([REDACTED]) in audit logs; published agent_versions are enforced immutable via PostgreSQL triggers (SQLSTATE P0001); custom Draft-07 validation caps schemas at 64 KB / 100k steps with remote $refs disabled; MCP endpoints block SSRF metadata IPs; and both tool guardrails and the reliability gate fail closed on policy breaches or insufficient precedent.',
+    overview: 'ARDA (Auditable, Reliable, Durable Agents) separates deterministic governance from probabilistic LLM reasoning across three integrated repositories under arda-platform: a Go control plane, execution engine, and Human Review service (arda), a hexagonal Python reliability and pgvector similarity microservice (arda-reliability-service), and a 4-role React 19 / TypeScript Operations Console (arda-frontend). Each run binds to an immutable agent_versions snapshot and Vault KV v2 BYOK credentials, runs through Temporal workflows or realtime sync mode, routes low-confidence and policy-flagged actions to human review via gRPC, updates pgvector precedents over an HMAC-signed Redpanda transactional outbox with live WebSocket UI pushes, and exports end-to-end OpenTelemetry traces.',
+    constraints: 'Tenant isolation strips client-supplied X-Tenant-ID headers at Gateway/Execution ingress and re-verifies HS256 JWT claims across gRPC metadata, Vault paths (tenants/<tenant_id>/...), and pgvector row partitions. Plaintext secrets are rejected at registration and masked ([REDACTED]) in logs; published agent_versions are locked via PostgreSQL triggers (SQLSTATE P0001); custom Draft-07 validation caps schemas at 64 KB / 100k steps with remote $refs disabled; MCP blocks SSRF metadata IPs; and both the 10-step Tool Gateway and 6-stage Reliability Gate fail closed—pausing Temporal workflows until human adjudication.',
     features: [
-      'Control Plane & Vault BYOK Custody: Gin Gateway (HS256 JWT + 4-role RBAC), gRPC Agent Registry with PostgreSQL immutability triggers, and HashiCorp Vault KV v2 credential storage with permanent DestroySecret purging.',
-      'Dual-Mode Bounded Execution: Shared AgentRuntime hosting Temporal durable workflows (AgentExecutionWorkflow on arda-v1-task-queue) and realtime sync mode, enforcing BudgetTracker limits across 6 LLM adapters (OpenAI, Anthropic, Gemini, Groq, Grok, OpenRouter).',
-      '10-Step Tool Gateway & MCP Sandbox: Evaluates allowlists, Draft-07 input_schema validation, CompositeGuardrail business rules, IdempotencyLockManager SHA-256 deduplication, SSRF-guarded MCP dispatch, and redacted AuditEvent persistence.',
-      'pgvector HNSW Reliability Service (Completed — Python): Embeds only case_description via BAAI/bge-small-en-v1.5 (384-d), retrieves tenant-scoped precedents using iterative_scan=strict_order (99.4% Recall@1 at N=10k), and scores Agreement × Density × Coverage under a 6-stage fail-closed gate.',
-      'Cross-Language Human Feedback Loop (Completed — Python): Async aiokafka consumer inside arda-reliability-service reading arda.human-resolutions.v1, validating canonical 13-field HMAC-SHA256 Go/Python signatures, quarantining conflicting labels, committing atomically to Postgres, and relaying safely to DLQ.'
+      'Control Plane, Immutable Versions & Vault BYOK Custody: Gin REST Gateway (HS256 JWT + 4-role RBAC), gRPC Agent Registry with PostgreSQL immutability triggers, and HashiCorp Vault KV v2 credential isolation with DestroySecret purging.',
+      'Bounded Runtime & 10-Step Tool Gateway (MCP): Shared AgentRuntime running Temporal durable workflows (surviving worker SIGTERM crashes without duplicating tool calls) and realtime sync mode across 6 LLM adapters, enforcing BudgetTracker caps, Draft-07 schemas, SHA-256 idempotency locks, and SSRF-safe MCP execution.',
+      'pgvector HNSW Reliability Gate (Python): Embeds neutral case_description narratives via BAAI/bge-small-en-v1.5 (384-d), runs iterative_scan=strict_order HNSW retrieval (5.50 ms p95 / 243.2 QPS @ 10k; 11.43 ms p50 / 11.9× speedup @ 100k), and scores Agreement × Density × Coverage under a 6-stage fail-closed gate.',
+      'Human-in-the-Loop Review, Transactional Outbox & Live WebSockets: Escalated decisions pause Temporal via HumanResolutionSignal; adjudications save to an outbox table, publish canonical 13-field HMAC-SHA256 Redpanda events via OutboxRelay into pgvector active learning, and fan out live WebSocket updates to reviewers.',
+      'React 19 Operations Console, OTel & Multi-Cloud Kubernetes: Dedicated Super Admin (embedded Grafana dashboards), Company Admin, Agent Developer, and Reviewer portals with W3C traceparent tracing into Tempo/Prometheus/Loki/Alloy; deployed via k3d locally and Terraform/Ansible/WireGuard/K3s/Helm/Argo CD across AWS, GCP, and Oracle Cloud.'
     ],
     techStackDetailed: [
-      { category: 'Control & Execution Plane', items: ['Go 1.27', 'Gin HTTP', 'Temporal Go SDK', 'gRPC & Protobuf (bufconn)'] },
-      { category: 'Reliability & ML Service', items: ['Python 3.15', 'BAAI/bge-small-en-v1.5', 'SQLAlchemy + asyncpg', 'scikit-learn / NumPy'] },
-      { category: 'Data, Vectors & Secrets', items: ['PostgreSQL 16', 'pgvector (HNSW cosine)', 'HashiCorp Vault KV v2', 'Alembic & golang-migrate'] },
-      { category: 'Governance, Events & MCP', items: ['Redpanda (Kafka / aiokafka)', 'Model Context Protocol (mcp-go)', 'Custom Draft-07 JSON Schema'] }
+      { category: 'Control, Execution & Review (Go)', items: ['Go 1.27', 'Gin HTTP & WebSockets', 'Temporal Go SDK', 'gRPC & Protobuf (bufconn)', 'PostgreSQL + OutboxRelay'] },
+      { category: 'Reliability & ML Service (Python)', items: ['Python 3.15', 'BAAI/bge-small-en-v1.5', 'SQLAlchemy + asyncpg', 'Alembic & pgvector HNSW', 'scikit-learn / NumPy'] },
+      { category: 'Operations Console (Frontend)', items: ['React 19 & TypeScript', 'Vite & Tailwind CSS', 'TanStack Query v5 & Zustand', 'Vitest (47 passing specs)'] },
+      { category: 'Infra, Governance & Observability', items: ['Redpanda (Kafka / aiokafka)', 'HashiCorp Vault KV v2', 'Model Context Protocol (mcp-go)', 'OTel / Tempo / Loki / Alloy / Grafana', 'Kubernetes (k3d / K3s), Helm, Argo CD, Terraform, Ansible, WireGuard'] }
     ],
     architecture: {
-      description: 'Implemented across a completed Go control/execution platform (Gateway, gRPC Registry, Execution Service, Temporal Workers, shared AgentRuntime + 10-step ToolGateway, HashiCorp Vault) and a completed hexagonal Python Reliability Service (arda-reliability-service: gRPC gate, BAAI/bge-small-en-v1.5 embeddings, pgvector HNSW strict_order scans, multiplicative gating, and Redpanda feedback consumer). The dedicated Human Review service and web Frontend—alongside standalone Notification/Audit consumers, transactional outbox relays, Kubernetes HPA, and OTel observability shown in Fig. 1 and Fig. 2—remain pending.',
+      description: 'End-to-end polyglot architecture unifying the Go Control/Execution/Review services (arda), Python pgvector Reliability Gate (arda-reliability-service), and React 19 Operations Console (arda-frontend) under arda-platform. Every autonomous execution propagates W3C OpenTelemetry trace context, enforces fail-closed Tool Gateway and Reliability Gate policies, pauses Temporal workflows on human escalation, and closes the active-learning loop via HMAC-signed Redpanda outbox events.',
       diagramFlow: [
-        'Client HTTP Request',
-        'Gin Gateway (JWT & RBAC)',
+        'React 19 Console (W3C OTel)',
+        'Gin Gateway & RBAC (REST / WS)',
         'Temporal / Sync Runtime',
         '10-Step ToolGateway & MCP',
         'Python Reliability Gate (gRPC)',
-        'Redpanda Feedback Loop'
+        'HITL Outbox -> Redpanda -> pgvector'
       ],
       components: [
         {
           step: 1,
-          name: 'API Gateway & Identity',
-          role: 'Go · Gin · HS256 JWT · RBAC',
-          details: 'Terminates public HTTP/REST traffic, validates HS256 JWTs and 4-role permissions (super_admin, company_admin, agent_developer, reviewer), manages bcrypt users/memberships atomically, and never trusts client tenant headers.'
+          name: 'API Gateway, Auth & WebSockets',
+          role: 'Go · Gin · HS256 JWT · Gorilla WS',
+          details: 'Terminates HTTP/REST and tenant-scoped WebSocket streams, enforces token-bucket rate limiting, validates HS256 JWTs and 4-role RBAC (super_admin, company_admin, agent_developer, reviewer), and strips untrusted client tenant headers.'
         },
         {
           step: 2,
           name: 'Agent Registry & Vault KV v2',
           role: 'Go · gRPC · Postgres · HashiCorp Vault',
-          details: 'Enforces InternalAuthInterceptor x-tenant-id checks, blocks plaintext credentials, locks published agent_versions via Postgres triggers (trg_agent_versions_immutability), and purges KV v2 metadata via Vault DestroySecret.'
+          details: 'Enforces InternalAuthInterceptor x-tenant-id checks, blocks plaintext credentials, locks published agent_versions via PostgreSQL triggers (SQLSTATE P0001), and purges KV v2 metadata via Vault DestroySecret.'
         },
         {
           step: 3,
           name: 'Execution Plane & Temporal Runtime',
           role: 'Go · Temporal SDK · pkg/agentruntime',
-          details: 'Runs durable crash-resilient workflows (StartToCloseTimeout 30s, exponential backoff) and synchronous realtime calls through one shared AgentRuntime, bounded by BudgetTracker and custom DoS-capped Draft-07 schema validation.'
+          details: 'Executes crash-resilient Temporal workflows (verified to resume after worker SIGTERM without re-invoking tools) and realtime sync runs using one shared AgentRuntime bounded by BudgetTracker and custom Draft-07 validation.'
         },
         {
           step: 4,
           name: '10-Step Tool Gateway & MCP',
           role: 'Go · Guardrails · SHA-256 Idempotency',
-          details: 'Guards every MCP call (inprocess TransactionSimulator or cmd/mcp-server): allowlist, input_schema, CompositeGuardrail denials (~11.7 µs), per-key idempotency deduplication, cloud-metadata SSRF blocking, and secret masking.'
+          details: 'Mediates every MCP call across allowlists, Draft-07 input schemas, deterministic policy rules (~11.7 µs denials unaffected by 0.9999 LLM confidence), SHA-256 concurrent idempotency locks, SSRF blocking, and secret redaction.'
         },
         {
           step: 5,
-          name: 'Reliability Gate Service (Completed)',
+          name: 'Reliability Gate Service',
           role: 'Python · Async gRPC · pgvector HNSW',
-          details: 'Completed hexagonal service (arda-reliability-service) using BAAI/bge-small-en-v1.5 (384-d) and pgvector HNSW with strict_order iterative scans (0.75 ms DB / 99.4% Recall@1 at N=10k), multiplicative scoring, 6-stage gating, and deferred calibration behind CalibratorPort.'
+          details: 'Hexagonal Python microservice embedding neutral narratives via BAAI/bge-small-en-v1.5 (384-d) and querying pgvector HNSW (strict_order scans: 5.50 ms p95 @ 10k, 11.9× p50 speedup @ 100k) across a 6-stage multiplicative gate.'
         },
         {
           step: 6,
-          name: 'Redpanda Feedback Pipeline (Completed)',
-          role: 'Python · aiokafka · HMAC-SHA256',
-          details: 'Completed inside arda-reliability-service: validates canonical cross-language signatures, enforces 300s replay windows and bot-reviewer regex screening, quarantines conflicting precedents, persists feedback idempotently, and ensures synchronous DLQ offset safety.'
+          name: 'Human Review & Transactional Outbox',
+          role: 'Go · services/review · Redpanda',
+          details: 'Routes escalated cases to human review, delivers HumanResolutionSignal to paused Temporal workflows, and persists signed resolutions to Postgres outbox tables relayed atomically to Redpanda (arda.human-resolutions.v1) for active pgvector learning.'
         },
         {
           step: 7,
-          name: 'Human Review Service & Frontend (Pending)',
-          role: 'Go · Review Queue · Web UI (Upcoming)',
-          details: 'Pending next phase: standalone Human Review service for reviewer case assignment/resolutions (publishing signed arda.human-resolutions.v1 events) and the tenant-facing web Frontend, plus standalone Notification/Audit consumers and Kubernetes deployment.'
+          name: 'React 19 Operations Console',
+          role: 'React 19 · TS · TanStack Query · Vitest',
+          details: 'Role-routed web console (/platform, /org, /agents, /reviews) featuring live WebSocket review queue updates, W3C traceparent injection, embedded Grafana dashboards, and 47/47 Vitest tests with zero type or lint errors.'
+        },
+        {
+          step: 8,
+          name: 'Observability & Multi-Cloud K8s',
+          role: 'OTel · Alloy · K3s · Terraform · Argo CD',
+          details: 'Correlates Tempo traces, Prometheus metrics, and Loki logs (via Grafana Alloy) across 3 Grafana dashboards; deployed on k3d locally and K3s nodes across AWS, GCP, and Oracle Cloud over WireGuard using Terraform, Ansible, Helm, and Argo CD.'
         }
       ]
     },
     decisions: [
       {
         title: 'HTTP/JSON Public Gateway + Internal gRPC (with In-Process bufconn Mode)',
-        why: 'Gives web and external callers ergonomic REST/JSON APIs while enforcing typed .proto contracts (AgentRegistryService and ReliabilityService) and x-tenant-id gRPC metadata internally. In-process bufconn keeps local development single-binary while exercising real gRPC serialization and interceptors.',
-        rejected: 'Public gRPC APIs (incompatible with standard browsers/REST webhooks without Envoy proxies) and un-typed internal HTTP forwarding (lost contract safety and bypassed interceptor auth).'
+        why: 'Gives browsers and external callers ergonomic REST/WebSocket APIs while enforcing typed .proto contracts (AgentRegistryService and ReliabilityService) and x-tenant-id gRPC metadata internally. In-process bufconn keeps single-binary runs fast while testing real protobuf serialization.',
+        rejected: 'Public gRPC APIs (incompatible with standard browser flows without Envoy) and un-typed internal HTTP forwarding (lost contract safety and bypassed interceptor auth).'
       },
       {
         title: 'PostgreSQL + pgvector HNSW (iterative_scan = strict_order) over Dedicated Vector DB',
-        why: 'Co-locating 384-d BAAI/bge-small-en-v1.5 embeddings alongside relational tenant/agent scopes and human_feedback_events guarantees ACID transactions across idempotency checks and conflict quarantine. Enabling SET LOCAL hnsw.iterative_scan = strict_order prevents pgvector 0.8.x filtered scans from terminating with 0 rows on multi-tenant partitions, achieving 99.4% Recall@1 in 0.75 ms at N=10k.',
-        rejected: 'Standalone/SaaS vector stores (introduced split-brain consistency between precedent vectors and Postgres idempotency tables) and 768-d E5-base embeddings (2x HNSW memory footprint without accuracy gain).'
+        why: 'Co-locating 384-d BAAI/bge-small-en-v1.5 embeddings alongside relational tenant/agent scopes and human_feedback_events guarantees ACID commits across idempotency checks and conflict quarantine. Enabling SET LOCAL hnsw.iterative_scan = strict_order prevents filtered multi-tenant queries from dropping to 0 rows, yielding 5.50 ms p95 (6.9× speedup) @ 10k and 11.43 ms p50 (11.9× speedup) @ 100k.',
+        rejected: 'Standalone/SaaS vector stores (introduced split-brain consistency between precedent vectors and Postgres idempotency tables) and 768-d E5-base embeddings (2× HNSW memory footprint without accuracy gain).'
       },
       {
-        title: 'Decomposed Multiplicative Score + Intentionally Deferred Calibration',
-        why: 'Computing Agreement × Density × Coverage guarantees a zero-collapse veto when cold-starting or encountering conflicting twins under a 6-stage fail-closed gate. Because 5-fold connected-group CV on N=100 synthetic cases produced 0.5352 ROC-AUC, production calibration remains behind UnavailableCalibrator (is_calibrated = false) until N >= 1,000 live human adjudications, with Protobuf keeping raw_score separate from optional calibrated_confidence.',
-        rejected: 'Fitting Platt or Isotonic scaling on tiny synthetic datasets, which compressed probabilities to [0.4813, 0.5465] coin-flip noise and risked masking missing precedent behind pseudo-probabilities.'
+        title: 'Transactional Outbox + HMAC-Signed Redpanda over Dual-Write Publishing',
+        why: 'Writing human resolutions and pending events in one PostgreSQL transaction (OutboxRelay flushing canonical 13-field HMAC-SHA256 payloads to Redpanda and triggering WebSocket fanout) eliminates dual-write drift while letting Python aiokafka consumers quarantine conflicts atomically.',
+        rejected: 'Best-effort inline Kafka publishes inside HTTP handlers (risked losing precedent feedback on broker hiccups or committing unresolved review states).'
       },
       {
-        title: 'Dual Durable/Sync Execution Mode & Bounded Custom Draft-07 Schema Engine',
-        why: 'Temporal isolates non-deterministic LLM/MCP calls inside activities with exponential retries for durable recovery, while mode="sync" serves interactive requests via the identical AgentRuntime library. A bespoke Draft-07 validator restricts schema size (64 KB), depth (10), regex length (250 chars), and evaluation steps (100k) while forbidding remote $refs.',
-        rejected: 'Purely async or purely sync architectures, and off-the-shelf schema libraries permitting unbounded regexes or external HTTP $ref SSRF resolution.'
+        title: 'Multi-Cloud K3s Mesh + Argo CD GitOps over Single-VM Scripts',
+        why: 'Using Terraform and Ansible to provision K3s nodes networked over WireGuard across AWS, GCP, and Oracle Cloud—paired with Helm packaging, k3d local parity, and Argo CD GitOps—demonstrates portable, reproducible multi-cloud deployment without vendor lock-in.',
+        rejected: 'Keeping deployment restricted to local Docker Compose or single-instance host scripts.'
       }
     ],
     evidence: {
-      p99Latency: '0.75 ms DB (HNSW)',
-      sustainedLoad: '98.9 µs Gateway',
-      failureTests: '491 passing tests',
-      benchmarkSnippet: `# Go Tool Gateway Microbenchmarks (pkg/toolgateway/benchmarks_test.go)
+      p99Latency: '5.50 ms p95 (10k)',
+      sustainedLoad: '394.7 QPS @ 10w',
+      failureTests: '325 Py · 47 UI · 23 Go',
+      benchmarkSnippet: `# Verified Automated Test Suites Across ARDA Platform
+- Go Backend (arda):           23 packages passed (go test ./..., isolation & crash recovery)
+- Python Reliability:          325 passed, 1 skipped, 79% coverage (pytest + ruff + mypy)
+- React Console (arda-frontend): 47 passed across 5 Vitest suites (0 tsc/oxlint errors)
+
+# Go Tool Gateway Microbenchmarks (pkg/toolgateway/benchmarks_test.go)
 Benchmark_SuccessfulRead       ~93.4 µs/op    28.4 KB/op    450 allocs/op
 Benchmark_SuccessfulWrite      ~98.9 µs/op    31.2 KB/op    496 allocs/op
 Benchmark_GuardrailDenial      ~11.7 µs/op     6.3 KB/op     64 allocs/op
 
-# Python Reliability pgvector HNSW (N=10,000, m=16, ef_c=64, ef_s=64)
-HNSW Recall@1: 99.4% | Recall@5: 98.8% | DB Time: 0.75 ms (Pipeline p50: 11.8 ms)`
+# pgvector HNSW ANN Benchmarks (PostgreSQL 16 + pgvector v0.8.7, N=10k & N=100k)
+- 10k rows:   5.50 ms p95 | 243.2 QPS (6.9x vs exact) | Peak 394.7 QPS @ 10 concurrent workers
+- 100k rows:  11.43 ms p50 (11.9x p50 speedup vs exact sequential scan; 99.18% cache hit)`
     },
     whatWentWrong: {
       title: 'Silent Zero-Row Truncation on Filtered pgvector HNSW Scans',
-      story: 'On a shared 12,650-row multi-tenant table, filtered cosine queries for a 1,000-row partition silently returned 0 rows (0.0% recall) under default hnsw.iterative_scan = off because HNSW exhausted ef_search scanning other agents\' vectors. Adding SET LOCAL hnsw.iterative_scan = strict_order restored 99.1% Recall@1 and 98.9% Recall@5.',
+      story: 'On a shared 12,650-row multi-tenant table, filtered cosine queries for a 1,000-row partition silently returned 0 rows (0.0% recall) under default hnsw.iterative_scan = off because HNSW exhausted ef_search scanning other agents\' vectors. Adding SET LOCAL hnsw.iterative_scan = strict_order restored filtered recall cleanly across 10k and 100k benchmarks.',
       learned: 'Always test filtered HNSW recall across multi-tenant partition densities, and enable iterative_scan = strict_order on shared pgvector tables.'
     }
   },

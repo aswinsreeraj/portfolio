@@ -44,18 +44,18 @@ export const profile: ProfileData = {
   availability: "Open to backend roles",
   headline: "Backend engineer building reliable services.",
   shortBio: "Building reliable REST APIs, distributed services, and database-driven applications in Go with strong focus on concurrency control, transaction integrity, and clean architecture.",
-  aboutBio: "I am a backend engineer focused on building reliable REST and gRPC services, concurrent workflows, and database-backed platforms in Go and Python. My engineering foundation started in electronics (GGSIPU, Delhi), followed by financial account reconciliation and fraud investigation at NatWest Group (Jan 2019 – Feb 2022), product compliance and risk mitigation at Amazon (Mar 2022 – Dec 2022), and Honours graduate study in Electronics & Embedded Systems at Fanshawe College, Canada (PIC microcontrollers & Embedded C; GPA 4.04 / 4.2). I am currently advancing backend systems engineering at Brototype (Aug 2025 – Present), where I was recognized as Overall Best Performer for June 2026.\n\nWithin my engineering work, I have built platforms including ARDA (Go + Python multi-tenant AI agent control plane & pgvector HNSW reliability gate), EVNTX (multi-role event ticketing & escrow wallet platform), and Tenome Micro (4-service Go/gRPC/Kafka/Ollama/OTel platform). When I am not optimizing SQL queries or tuning concurrency boundaries, I actively explore distributed systems research, database storage internals, and engineering postmortems.",
+  aboutBio: "I am a backend engineer focused on building reliable REST and gRPC services, concurrent workflows, and database-backed platforms in Go and Python. My engineering foundation started in electronics (GGSIPU, Delhi), followed by financial account reconciliation and fraud investigation at NatWest Group (Jan 2019 – Feb 2022), product compliance and risk mitigation at Amazon (Mar 2022 – Dec 2022), and Honours graduate study in Electronics & Embedded Systems at Fanshawe College, Canada (PIC microcontrollers & Embedded C; GPA 4.04 / 4.2). I am currently advancing backend and full-stack software engineering at Brototype (Aug 2025 – Present), where I was recognized as Overall Best Performer for June 2026.\n\nWithin my engineering work, I have built and deployed platforms including ARDA (Go + Python + React 19 multi-tenant AI agent control plane, pgvector HNSW reliability gate, and K3s/Argo CD deployment), EVNTX (multi-role event ticketing & escrow wallet platform), and Tenome Micro (4-service Go/gRPC/Kafka/Ollama/OTel platform). When I am not optimizing SQL queries or tuning concurrency boundaries, I actively explore distributed systems research, database storage internals, and engineering postmortems.",
   email: "aswinsreeraj96@gmail.com",
   github: "https://github.com/aswinsreeraj",
   linkedin: "https://linkedin.com/in/aswinsreeraj",
   youtube: "https://youtube.com/@aswinsreeraj96",
   resumeUrl: "/Aswin_Sreeraj.pdf",
-  lastUpdated: "2026-11",
+  lastUpdated: "2026-12",
   stats: [
     {
-      value: "0.75 ms",
-      label: "HNSW DB RETRIEVAL",
-      detail: "pgvector HNSW retrieval (99.4% Recall@1 at N=10k) in ARDA Reliability Service"
+      value: "5.50 ms p95",
+      label: "HNSW VECTOR SEARCH",
+      detail: "pgvector HNSW retrieval (243.2 QPS @ 10k; 11.9x p50 speedup @ 100k) in ARDA"
     },
     {
       value: "98.9 µs",
@@ -63,14 +63,14 @@ export const profile: ProfileData = {
       detail: "Go 10-step ToolGateway write microbenchmark in ARDA control plane"
     },
     {
-      value: "491 tests",
-      label: "AUTOMATED SUITES",
-      detail: "272 Go test/benchmark funcs + 219 Python reliability/HNSW/Redpanda tests"
+      value: "325 Py · 47 UI",
+      label: "AUTOMATED TESTS",
+      detail: "325 Python (79% cov), 47 React/Vitest specs & 23 Go packages passing in ARDA"
     },
     {
-      value: "4 services",
-      label: "OTEL EVENT MESH",
-      detail: "Gateway, Search, Ollama AI & Notify with Kafka claim-check + Tempo traces"
+      value: "3-Cloud K3s",
+      label: "DEPLOYED ARDA MESH",
+      detail: "Kubernetes via k3d locally & K3s over WireGuard across AWS, GCP, Oracle Cloud"
     }
   ],
   usefulAreas: [
