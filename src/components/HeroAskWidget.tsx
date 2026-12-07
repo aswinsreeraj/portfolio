@@ -18,12 +18,12 @@ const INTRO_QUESTIONS: IntroQuestion[] = [
   {
     question: "What makes you suitable for a Backend Developer role?",
     answer:
-      "I combine idiomatic Go architecture with enterprise audit and risk discipline. Across ARDA, EVNTX, and Tenome Micro, I built Clean Architecture REST/gRPC APIs, concurrency-safe locking (optimistic CAS + PostgreSQL FOR UPDATE wallets), bounded worker pools, fail-closed security gates (Vault KV v2, AES-256-GCM, HS256 JWT/RBAC, HMAC-SHA256 interop, SSRF guards), and durable event workflows (Temporal, Redpanda transactional outbox, & Kafka). Backed by 325 Python tests, 47 React/Vitest specs, and Go checks across 23 service packages in ARDA, plus multi-cloud K3s/Terraform/Argo CD deployment.",
+      "I combine idiomatic Go architecture with enterprise audit and risk discipline. Across ARDA, EVNTX, and Tenome Micro, I built Clean Architecture REST/gRPC APIs, concurrency-safe locking (optimistic CAS + PostgreSQL FOR UPDATE wallets), bounded worker pools, fail-closed security gates (Vault KV v2, AES-256-GCM, HS256 JWT/RBAC, HMAC-SHA256 interop, SSRF guards), and durable event workflows (Temporal, Redpanda transactional outbox, & Kafka). Backed by regression suites across Go Testify, Pytest (325 specs), and Vitest (47 specs), deployed live across 3-cloud K3s + Neon/AWS RDS + Argo CD.",
   },
   {
     question: "What are your flagship projects and what real-world problems do they solve?",
     answer:
-      "ARDA is a deployed multi-tenant AI agent governance platform solving agent safety and auditability via durable Temporal workflows, Vault BYOK custody, 10-step MCP guardrails, pgvector HNSW gating, and a live Human Review queue over a transactional outbox. EVNTX solves ticket overselling and financial integrity using optimistic CAS, row-level locks, and multi-party escrow ledgers. Tenome Micro decouples concurrent web crawling, Kafka claim-check streams, and local LLM summarization across gRPC services.",
+      "ARDA (live at arda.aswinsreeraj.online) is a deployed multi-tenant AI agent governance platform solving agent safety and auditability via durable Temporal workflows, Vault BYOK custody, 10-step MCP guardrails, pgvector HNSW gating (11.9× faster p50 on 100K vectors), and a live Human Review queue over a transactional outbox. EVNTX solves ticket overselling and financial integrity using optimistic CAS, row-level locks, and multi-party escrow ledgers. Tenome Micro decouples concurrent web crawling, Kafka claim-check streams, and local LLM summarization across gRPC services.",
   },
   {
     question:

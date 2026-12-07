@@ -39,12 +39,12 @@ export const profile: ProfileData = {
   name: "Aswin Sreeraj",
   handle: "aswinsreeraj",
   initials: "AS",
-  role: "Backend & Full-Stack Developer | Go",
+  role: "Backend Engineer | Go, Python, React & Distributed Systems",
   location: "Kerala, India",
-  availability: "Open to backend roles",
+  availability: "Open to relocation and remote",
   headline: "Backend engineer building reliable services.",
-  shortBio: "Building reliable REST APIs, distributed services, and database-driven applications in Go with strong focus on concurrency control, transaction integrity, and clean architecture.",
-  aboutBio: "I am a backend engineer focused on building reliable REST and gRPC services, concurrent workflows, and database-backed platforms in Go and Python. My engineering foundation started in electronics (GGSIPU, Delhi), followed by financial account reconciliation and fraud investigation at NatWest Group (Jan 2019 – Feb 2022), product compliance and risk mitigation at Amazon (Mar 2022 – Dec 2022), and Honours graduate study in Electronics & Embedded Systems at Fanshawe College, Canada (PIC microcontrollers & Embedded C; GPA 4.04 / 4.2). I am currently advancing backend and full-stack software engineering at Brototype (Aug 2025 – Present), where I was recognized as Overall Best Performer for June 2026.\n\nWithin my engineering work, I have built and deployed platforms including ARDA (Go + Python + React 19 multi-tenant AI agent control plane, pgvector HNSW reliability gate, and K3s/Argo CD deployment), EVNTX (multi-role event ticketing & escrow wallet platform), and Tenome Micro (4-service Go/gRPC/Kafka/Ollama/OTel platform). When I am not optimizing SQL queries or tuning concurrency boundaries, I actively explore distributed systems research, database storage internals, and engineering postmortems.",
+  shortBio: "Software engineer building applications from design through deployment—REST & gRPC APIs, distributed services, durable workflows, and database-driven platforms in Go and Python.",
+  aboutBio: "I am a backend engineer focused on building applications from design through deployment—including REST and gRPC services, durable workflows, and database-backed platforms in Go, Python, and React. My engineering foundation started in electronics (GGSIPU, Delhi), followed by financial account reconciliation and fraud investigation at NatWest Group (Jan 2019 – Feb 2022), product compliance and risk mitigation at Amazon (Mar 2022 – Dec 2022), and Honours graduate study in Electronics & Embedded Systems at Fanshawe College, Canada (PIC microcontrollers & Embedded C; GPA 4.04 / 4.2). I transitioned into software engineering through Brototype (Aug 2025 – Present), where I was recognized as Overall Best Performer for June 2026.\n\nWithin my engineering work, I have built and deployed platforms including ARDA (live at arda.aswinsreeraj.online — multi-tenant AI agent control plane across Go, Python, and React 19, pgvector HNSW gating, and 3-cloud K3s/WireGuard deployment), EVNTX (multi-role event ticketing & escrow wallet platform), and Tenome Micro (4-service Go/gRPC/Kafka/Ollama/OTel platform).",
   email: "aswinsreeraj96@gmail.com",
   github: "https://github.com/aswinsreeraj",
   linkedin: "https://linkedin.com/in/aswinsreeraj",
@@ -53,9 +53,9 @@ export const profile: ProfileData = {
   lastUpdated: "2026-12",
   stats: [
     {
-      value: "5.50 ms p95",
-      label: "HNSW VECTOR SEARCH",
-      detail: "pgvector HNSW retrieval (243.2 QPS @ 10k; 11.9x p50 speedup @ 100k) in ARDA"
+      value: "11.9× faster",
+      label: "HNSW 100K RETRIEVAL",
+      detail: "pgvector HNSW p50 speedup (11.43 ms vs exact; 5.50 ms p95 @ 10k) in ARDA"
     },
     {
       value: "98.9 µs",
@@ -63,14 +63,14 @@ export const profile: ProfileData = {
       detail: "Go 10-step ToolGateway write microbenchmark in ARDA control plane"
     },
     {
-      value: "325 Py · 47 UI",
-      label: "AUTOMATED TESTS",
-      detail: "325 Python (79% cov), 47 React/Vitest specs & 23 Go packages passing in ARDA"
+      value: "Live · 3 Clouds",
+      label: "ARDA ON K3S + VERCEL",
+      detail: "AWS, GCP & Oracle Cloud K3s over WireGuard + Neon & AWS RDS + Argo CD"
     },
     {
-      value: "3-Cloud K3s",
-      label: "DEPLOYED ARDA MESH",
-      detail: "Kubernetes via k3d locally & K3s over WireGuard across AWS, GCP, Oracle Cloud"
+      value: "Pytest · Testify",
+      label: "PLATFORM REGRESSION",
+      detail: "325 Python specs (79% cov), 47 React/Vitest specs & Go Testify suites"
     }
   ],
   usefulAreas: [

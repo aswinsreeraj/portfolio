@@ -18,14 +18,14 @@ export const knowledgeBase: FAQItem[] = [
     id: 'backend-fit',
     triggers: ['suitable for a backend', 'fit for a backend', 'why hire', 'backend developer role', 'backend engineer role', 'strengths'],
     question: "What makes you suitable for a Backend Developer role?",
-    answer: "I pair idiomatic Go systems engineering with 3+ years of operational audit and compliance rigor. Across ARDA, EVNTX, and Tenome Micro, I built Clean Architecture REST and gRPC services, hybrid concurrency controls (optimistic CAS + PostgreSQL FOR UPDATE wallets), bounded worker pools, fail-closed security gates (Vault KV v2, AES-256-GCM, HS256 JWT/RBAC, HMAC-SHA256 interop, SSRF guards), and durable event pipelines (Temporal, Redpanda transactional outbox, Kafka). Backed by 325 Python tests (79% coverage), 47 Vitest UI tests, Go checks across 23 ARDA packages, and K3s/Terraform/Argo CD deployment.",
+    answer: "I pair idiomatic Go systems engineering with 3+ years of operational audit and compliance rigor. Across ARDA, EVNTX, and Tenome Micro, I built Clean Architecture REST and gRPC services, hybrid concurrency controls (optimistic CAS + PostgreSQL FOR UPDATE wallets), bounded worker pools, fail-closed security gates (Vault KV v2, AES-256-GCM, HS256 JWT/RBAC, HMAC-SHA256 interop, SSRF guards), and durable event pipelines (Temporal, Redpanda transactional outbox, Kafka). Backed by automated regression suites across Go Testify, Pytest (325 tests), and Vitest (47 specs), plus live 3-cloud K3s/WireGuard/Neon/RDS/Argo CD deployment.",
     citations: ['skills · Technical Stack', 'arda · README', 'evntx · Architecture']
   },
   {
     id: 'what-built',
     triggers: ['what did you build', 'what have you built', 'projects', 'overview of projects', 'showcase'],
     question: "What did you build?",
-    answer: "I built and deployed ARDA (a multi-tenant AI agent control plane across Go, Python, and React 19 with Temporal workflows, Vault KV v2 BYOK custody, 10-step MCP guardrails, pgvector HNSW precedent gating, transactional outbox HITL review with live WebSockets, OpenTelemetry observability, and K3s/Argo CD multi-cloud deployment), EVNTX (a multi-role ticketing & escrow wallet platform with optimistic CAS, FOR UPDATE ledgers, and Razorpay auto-refunds), and Tenome Micro (a 4-service Go/gRPC/Kafka/Ollama/OTel platform).",
+    answer: "I built and deployed ARDA (live at arda.aswinsreeraj.online — multi-tenant AI agent control plane across Go, Python, and React 19 with Temporal workflows, Vault KV v2 BYOK custody, dynamic MCP guardrails, pgvector HNSW gating at 11.9× p50 speedup on 100K vectors, transactional outbox HITL review with live WebSockets, Neon + AWS RDS, OpenTelemetry, and 3-cloud K3s/Argo CD deployment), EVNTX (a multi-role ticketing & escrow wallet platform with optimistic CAS, FOR UPDATE ledgers, and Razorpay auto-refunds), and Tenome Micro (a 4-service Go/gRPC/Kafka/Ollama/OTel platform).",
     citations: ['resume · Projects', 'arda · README', 'evntx · README', 'tenome-micro · README']
   },
   {
@@ -39,7 +39,7 @@ export const knowledgeBase: FAQItem[] = [
     id: 'which-project-first',
     triggers: ['which project', 'read first', 'where to start', 'where should i start', 'how did you build your projects', 'best project', 'recommendation'],
     question: "Which project should I read first?",
-    answer: "Start with ARDA—it is deployed end-to-end across Go (Gateway, Registry, Temporal, Vault KV v2, 10-step ToolGateway/MCP, Human Review & transactional outbox), Python (pgvector HNSW reliability gate: 5.50 ms p95 @ 10k, 11.9× speedup @ 100k), React 19 Console, OpenTelemetry/Grafana observability, and multi-cloud K3s via Terraform/Ansible/Helm/Argo CD. If you want flash-sale concurrency and escrow ledgers, read EVNTX, or inspect Tenome Micro for Kafka claim-check microservices.",
+    answer: "Start with ARDA (live at arda.aswinsreeraj.online)—deployed across Go (Gateway, Registry, Temporal, Vault KV v2, 10-step ToolGateway/dynamic MCP, Human Review & transactional outbox), Python (pgvector HNSW reliability gate: 11.9× p50 speedup @ 100K vectors), React 19 Console on Vercel, OpenTelemetry/Grafana observability, and multi-cloud K3s (AWS + OCI + GCP over WireGuard, Neon + AWS RDS, Terraform, Ansible, Helm, Argo CD). For flash-sale concurrency and escrow ledgers, read EVNTX, or inspect Tenome Micro for Kafka claim-check microservices.",
     citations: ['projects · Overview', 'arda · Architecture', 'evntx · Architecture']
   },
   {

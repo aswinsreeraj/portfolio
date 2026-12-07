@@ -202,13 +202,26 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelectTech 
             })}
           </div>
 
-          {/* Case Study Link */}
-          <Link
-            to={`/projects/${project.id}`}
-            className="font-semibold text-[16px] text-[#00708C] dark:text-[#00ADD8] hover:text-[#004F63] dark:hover:text-[#7FDCF3] transition-colors"
-          >
-            Read the case study →
-          </Link>
+          {/* Case Study & Live Links */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              to={`/projects/${project.id}`}
+              className="font-semibold text-[16px] text-[#00708C] dark:text-[#00ADD8] hover:text-[#004F63] dark:hover:text-[#7FDCF3] transition-colors"
+            >
+              Read the case study →
+            </Link>
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-[13px] font-bold px-2.5 py-1 rounded-md border border-[#101820] dark:border-[#00ADD8] bg-[#E1F6FB] dark:bg-[#16303B] text-[#00536A] dark:text-[#00ADD8] hover:bg-[#00ADD8] hover:text-white dark:hover:bg-[#00ADD8] dark:hover:text-[#101820] transition-colors"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                Live ↗
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>

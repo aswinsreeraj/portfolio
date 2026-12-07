@@ -30,7 +30,16 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onSelectTech }) => {
                 My path began in Electronics &amp; Communication Engineering (GGSIPU, Delhi), followed by financial account reconciliation, bookkeeping audits, and fraud investigation at <strong>NatWest Group</strong> (Jan 2019 – Feb 2022) and product compliance and risk mitigation at <strong>Amazon</strong> (Mar 2022 – Dec 2022). I went on to graduate on the President's and Dean's Honour Roll in Electronics &amp; Embedded Systems at <strong>Fanshawe College</strong>, Canada (PIC microcontrollers &amp; Embedded C; GPA 4.04 / 4.2), before transitioning into full-stack software engineering through the project-based Software Engineering Programme at <strong>Brototype</strong> (Aug 2025 – Present), where I engineered distributed backend services in Go, built full-stack applications in React &amp; TypeScript, and was recognized as <strong>Overall Best Performer for June 2026</strong>.
               </p>
               <p>
-                Within my projects, I focus on concurrency safety, escrow &amp; wallet integrity, fail-closed agent governance, and distributed observability—building and deploying <strong>ARDA</strong> (Temporal, Vault KV v2 BYOK, 10-step MCP ToolGateway, pgvector HNSW gating, transactional outbox HITL review &amp; K3s/Argo CD), <strong>EVNTX</strong> (optimistic CAS reservations, FOR UPDATE escrow wallets &amp; automatic Razorpay refunds), and <strong>Tenome Micro</strong> (4-service Kafka claim-check, local Ollama &amp; OpenTelemetry stack).
+                Within my projects, I focus on concurrency safety, escrow &amp; wallet integrity, fail-closed agent governance, and distributed observability—building and deploying <strong>ARDA</strong> (live at{' '}
+                <a
+                  href="https://arda.aswinsreeraj.online/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#00708C] dark:text-[#00ADD8] underline hover:opacity-80"
+                >
+                  arda.aswinsreeraj.online
+                </a>{' '}
+                — Temporal workflows, Vault KV v2 BYOK, 10-step MCP ToolGateway, pgvector HNSW gating, transactional outbox HITL review, Neon + AWS RDS, &amp; 3-cloud K3s/Argo CD), <strong>EVNTX</strong> (optimistic CAS reservations, FOR UPDATE escrow wallets &amp; automatic Razorpay refunds), and <strong>Tenome Micro</strong> (4-service Kafka claim-check, local Ollama &amp; OpenTelemetry stack).
               </p>
             </div>
           </div>

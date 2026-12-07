@@ -125,9 +125,9 @@ export const skillsData: TechSkill[] = [
     tier: 'Comfortable',
     summary: 'Sandboxed AI tool discovery backed by allowlists, schemas, and SSRF guardrails.',
     whatBuilt:
-      'Integrated `mcp-go` into ARDA\'s `ConnectionManager` supporting in-process `TransactionSimulator` and external `cmd/mcp-server` transports gated behind the 10-step `ToolGateway`.',
+      'Integrated `mcp-go` into ARDA\'s `ConnectionManager` supporting in-process `TransactionSimulator` and dynamic DB + HashiCorp Vault resolved external MCP servers (`MCP_ALLOW_LOCALHOST` guard) gated behind the 10-step `ToolGateway`.',
     usedInProjects: [
-      { id: 'arda', name: 'ARDA', roleInProject: 'Pooled MCP client manager, SSRF URL validator & 10-step governance dispatcher' }
+      { id: 'arda', name: 'ARDA', roleInProject: 'Dynamic DB/Vault MCP resolution, SSRF URL validator & 10-step governance dispatcher' }
     ],
     concepts: [
       'JSON-RPC MCP transport adapters (`inprocess`, `sse`, `streamable_http`)',
@@ -262,15 +262,15 @@ export const skillsData: TechSkill[] = [
   {
     id: 'postgresql',
     name: 'PostgreSQL',
-    aliases: ['postgresql', 'postgres', 'sql', 'gorm', 'pgx'],
+    aliases: ['postgresql', 'postgres', 'neon', 'aws rds', 'sql', 'gorm', 'pgx'],
     category: 'Databases & Caching',
     tier: 'Daily',
-    summary: 'Relational modeling, ACID multi-table transactions, triggers, and pool tuning.',
+    summary: 'Relational modeling, Neon/RDS cloud deployments, ACID transactions, triggers, and pool tuning.',
     whatBuilt:
-      'Built EVNTX\'s 29-table ledger/ticketing schema (with `PrepareStmt: true`, 25-conn pools & `ON CONFLICT` funnel rollups) and ARDA\'s multi-tenant registry & immutability trigger suite.',
+      'Built EVNTX\'s 29-table ledger/ticketing schema (25-conn pools & `ON CONFLICT` funnel rollups) and ARDA\'s multi-tenant schema split across **Neon PostgreSQL** (`-pooler` app pods + direct migration Jobs with cold-start retry backoff) and private **AWS RDS 16.11** (Temporal TLS CA verification).',
     usedInProjects: [
-      { id: 'evntx', name: 'EVNTX', roleInProject: '29-table schema, multi-bucket escrow ledgers, `FOR UPDATE` locks & `pgx/v5` pooling' },
-      { id: 'arda', name: 'ARDA', roleInProject: 'SQL immutability trigger (`P0001`), unique indexes, Vault refs & HNSW tables' }
+      { id: 'arda', name: 'ARDA', roleInProject: 'Neon `-pooler`/direct split + AWS RDS TLS, immutability triggers (`P0001`) & Outbox tables' },
+      { id: 'evntx', name: 'EVNTX', roleInProject: '29-table schema, multi-bucket escrow ledgers, `FOR UPDATE` locks & `pgx/v5` pooling' }
     ],
     concepts: [
       'Row-level locking (`FOR UPDATE`), optimistic version counters & state constraints',
@@ -404,15 +404,15 @@ export const skillsData: TechSkill[] = [
   },
   {
     id: 'testing-profiling',
-    name: 'Testing, Vitest, -race & pprof',
-    aliases: ['testing', 'vitest', 'pytest', 'benchmarks', 'pprof', 'ci'],
+    name: 'Testing, Testify, Vitest & -race',
+    aliases: ['testing', 'testify', 'vitest', 'pytest', 'benchmarks', 'pprof', 'ci'],
     category: 'Security & Testing',
     tier: 'Daily',
-    summary: 'Go, Python, and React unit/integration suites alongside `-race` checks and `pprof` profiling.',
+    summary: 'Go (`testing` + Testify), Pytest, and Vitest regression suites alongside `-race` & `pprof`.',
     whatBuilt:
-      'Authored 325 Python pytest cases (79% coverage), 47 React/Vitest specs across 5 suites, and Go tests across 23 service packages in ARDA (including Temporal crash recovery & tenant isolation), plus EVNTX `-race` unit/Postgres integration tests and `pprof` tuning.',
+      'Authored Go `testing` + Testify integration suites (tenant isolation, Temporal SIGTERM recovery, idempotency), 325 Python pytest specs (79% coverage), and 47 React/Vitest specs in ARDA, plus EVNTX `-race` unit/Postgres integration tests and `pprof` tuning.',
     usedInProjects: [
-      { id: 'arda', name: 'ARDA', roleInProject: '23 Go service packages (`bufconn`, Temporal recovery) + 325 Python pytest + 47 Vitest specs + 10k/100k HNSW benchmarks' },
+      { id: 'arda', name: 'ARDA', roleInProject: 'Go Testify suites + 325 Python pytest + 47 Vitest specs + live `k3d`/K3s verification + 100k HNSW benchmarks' },
       { id: 'evntx', name: 'EVNTX', roleInProject: 'Unit `-race` tests (6/6 pass), Postgres integration/E2E tests & `pprof` optimization' }
     ],
     concepts: [
@@ -427,40 +427,40 @@ export const skillsData: TechSkill[] = [
   {
     id: 'docker',
     name: 'Docker & Compose',
-    aliases: ['docker', 'containerfile', 'docker compose'],
+    aliases: ['docker', 'containerfile', 'docker compose', 'ghcr'],
     category: 'Cloud, K8s & OTel',
     tier: 'Daily',
-    summary: 'Multi-stage non-root Alpine builds and multi-service Docker Compose stacks.',
+    summary: 'Multi-stage non-root Alpine/slim builds (`UID 65532`) and multi-service Docker stacks.',
     whatBuilt:
-      'Authored multi-stage `Dockerfile`/`Containerfile` builds (`CGO_ENABLED=0`, non-root UID `10001`) for all 4 Tenome Micro services + full Compose observability stack, plus EVNTX and ARDA local infrastructure stacks.',
+      'Authored ARDA multi-target Go (`golang:1.27.4-alpine` -> `alpine:3.21`, non-root `65532`, `71–80 MB`) and Python (`python:3.15.2-slim`, `uv`, offline `BAAI/bge-small-en-v1.5`) container images pushed to GHCR, plus Tenome Micro `CGO_ENABLED=0` images and EVNTX containers.',
     usedInProjects: [
+      { id: 'arda', name: 'ARDA', roleInProject: '7 Go container targets + offline Python embedding image published via CI to GHCR' },
       { id: 'tenome', name: 'Tenome Micro', roleInProject: 'Static Alpine images + Compose stack (Kafka KRaft, Dragonfly, Ollama, OTel/Tempo/Loki/Prom/Grafana)' },
-      { id: 'evntx', name: 'EVNTX', roleInProject: 'Containerized Go API builds (`Dockerfile` / `Containerfile`) deployed to EC2' },
-      { id: 'arda', name: 'ARDA', roleInProject: 'Compose orchestration for PostgreSQL/`pgvector`, Temporal, Redpanda & HashiCorp Vault' }
+      { id: 'evntx', name: 'EVNTX', roleInProject: 'Containerized Go API builds (`Dockerfile` / `Containerfile`) deployed to EC2' }
     ],
     concepts: [
-      'Multi-stage `CGO_ENABLED=0` static builds stripping compiler toolchains',
-      'Least-privilege non-root container execution (`appuser` / UID `10001`)',
-      'Docker Compose service health checks, volume persistence & bridge networking'
+      'Multi-stage `CGO_ENABLED=0` static builds stripping compiler toolchains (`60–80 MB`)',
+      'Least-privilege non-root containers (`UID 65532` / `10001`) & offline ML weights (`HF_HUB_OFFLINE=1`)',
+      'Immutable versioned container tags (`0.2.0` / `sha-*`) and Compose health checks'
     ]
   },
   {
     id: 'kubernetes',
     name: 'Kubernetes (k3d, K3s) & Helm',
-    aliases: ['kubernetes', 'k8s', 'k3d', 'k3s', 'helm', 'argocd', 'argo cd', 'nginx gateway fabric', 'hpa', 'wireguard'],
+    aliases: ['kubernetes', 'k8s', 'k3d', 'k3s', 'helm', 'argocd', 'argo cd', 'traefik', 'cert-manager', 'networkpolicy', 'nginx gateway fabric', 'hpa', 'wireguard'],
     category: 'Cloud, K8s & OTel',
     tier: 'Comfortable',
-    summary: 'Multi-cloud K3s & local k3d clusters, Helm charts, Argo CD GitOps, PVCs, and HPAs.',
+    summary: 'Live 3-cloud K3s + local k3d clusters, Helm v4.3, Argo CD GitOps, Traefik TLS, and NetworkPolicies.',
     whatBuilt:
-      'Deployed ARDA locally on `k3d` and across AWS, Google Cloud, and Oracle Cloud with `K3s` server/worker nodes networked over `WireGuard`, packaged via `Helm` and continuously delivered via `Argo CD`; also authored Tenome Micro Kubernetes manifests, `ServiceMonitor`s, and NGINX Gateway Fabric routes.',
+      'Verified ARDA on local `k3d v5.9.0` (12 pods Running, 5 declarative lifecycle Jobs) and deployed live across **AWS, Oracle Cloud, and GCP** (`K3s v1.37.2+k3s1` over **WireGuard `wg0`** + Flannel VXLAN) with **Traefik + cert-manager** Let’s Encrypt TLS, **NetworkPolicies**, **Helm v4.3.0** hooks, and **Argo CD** (`Force,Replace` sync); also authored Tenome Micro manifests and NGINX Gateway Fabric routes.',
     usedInProjects: [
-      { id: 'arda', name: 'ARDA', roleInProject: 'Deployed on k3d (local) & multi-cloud K3s mesh over WireGuard via Helm & Argo CD' },
+      { id: 'arda', name: 'ARDA', roleInProject: 'Live 3-cloud K3s mesh (`AWS core`, `OCI light/async`, `GCP experimental`) + Helm v4 + Argo CD + Traefik TLS' },
       { id: 'tenome', name: 'Tenome Micro', roleInProject: 'NGINX Gateway Fabric HTTPRoute, Helm chart, 20Gi Ollama PVC, KRaft infra & ServiceMonitors' }
     ],
     concepts: [
-      'Local k3d & multi-cloud K3s clusters joined securely via WireGuard mesh networking',
-      'Helm Charts (`Chart.yaml`, `values.yaml`, `_helpers.tpl`) and Argo CD GitOps delivery',
-      'NGINX Gateway Fabric (`Gateway` / `HTTPRoute`), PersistentVolumeClaims & HPA trade-offs'
+      'Local `k3d` parity & 3-cloud `K3s` clusters networked via WireGuard mesh (`wg0`) + node `NoSchedule` taints',
+      'Helm hook lifecycle Jobs (`db-migrate`, `temporal-ns`, `admin-bootstrap`) & Argo CD GitOps delivery',
+      'Traefik Ingress, `cert-manager` Let’s Encrypt TLS, `NetworkPolicy` isolation & `/readyz` probes'
     ]
   },
   {
@@ -471,36 +471,36 @@ export const skillsData: TechSkill[] = [
     tier: 'Comfortable',
     summary: 'Distributed tracing across UI, HTTP, gRPC, Temporal, and Kafka into Tempo, Loki & Grafana.',
     whatBuilt:
-      'Instrumented both ARDA and Tenome Micro end-to-end with W3C `traceparent` headers across React (`generateTraceContext`), Go (`otelhttp`, `otelgrpc`, `NewTemporalTracingInterceptor`), Python (`TraceContextTextMapPropagator`), and Kafka/Redpanda—feeding Prometheus, Tempo, Grafana Alloy -> Loki, and 3 provisioned Grafana dashboards.',
+      'Instrumented ARDA (W3C `traceparent` from React -> Traefik/Go Gateway -> Temporal -> Python `OTLPSpanExporter`, Prometheus DB/HTTP pool metrics, Loki + Alloy, Tempo, and 3 Grafana dashboards with toggleable `observability.enabled` for constrained 1 GB cloud VMs) alongside Tenome Micro\'s full OTel stack.',
     usedInProjects: [
-      { id: 'arda', name: 'ARDA', roleInProject: 'W3C TraceContext (React -> Go -> Temporal -> Python), 3 Grafana dashboards, Tempo-Loki Alloy correlation & Prometheus' },
+      { id: 'arda', name: 'ARDA', roleInProject: 'W3C TraceContext across React/Go/Temporal/Python, Prometheus pool metrics, Loki/Tempo & toggleable Helm stack' },
       { id: 'tenome', name: 'Tenome Micro', roleInProject: 'Full OTel tracing (`otelgin` -> `otelgrpc` -> Kafka -> `otelhttp`) + Tempo/Prometheus/Loki/Alloy stack' },
       { id: 'evntx', name: 'EVNTX', roleInProject: '`zerolog` structured failure logging (`status >= 400`) & `/debug/pprof` HTTP profiling' }
     ],
     concepts: [
       'W3C `TraceContext`/`Baggage` propagation across browsers, HTTP, gRPC, Temporal & Kafka headers',
       'Bidirectional log-to-trace correlation via Grafana Alloy -> Loki & Tempo service-graphs',
-      'Prometheus RED metrics, `ServiceMonitor` scrapes & embedded Grafana operations dashboards'
+      'Prometheus RED & DB pool metrics (`arda_db_pool_*`), `/readyz` probes & memory-aware Helm profiles'
     ]
   },
   {
     id: 'aws-cicd',
     name: 'Multi-Cloud, Terraform, Ansible & CI/CD',
-    aliases: ['aws', 'aws s3', 'ec2', 'aurora', 'google cloud', 'gcp', 'oracle cloud', 'oci', 'terraform', 'ansible', 'github actions', 'ci/cd', 'jenkins'],
+    aliases: ['aws', 'aws s3', 'ec2', 'rds', 'aurora', 'google cloud', 'gcp', 'oracle cloud', 'oci', 'terraform', 'ansible', 'github actions', 'ci/cd', 'jenkins'],
     category: 'Cloud, K8s & OTel',
     tier: 'Comfortable',
-    summary: 'AWS/GCP/Oracle Cloud provisioning with Terraform & Ansible alongside GitHub Actions & Argo CD.',
+    summary: 'AWS/GCP/Oracle Cloud provisioning with Terraform & Ansible alongside GHCR CI & Argo CD.',
     whatBuilt:
-      'Provisioned ARDA multi-cloud K3s infrastructure with Terraform and Ansible across AWS (EC2, S3, Aurora), Google Cloud, and Oracle Cloud using GitHub Actions CI + Argo CD; integrated AWS SDK v2 S3 storage + EC2 deploy workflows in EVNTX and Helm pipelines in Tenome Micro.',
+      'Provisioned ARDA compute, WireGuard mesh, and private **AWS RDS** Temporal DB via **Terraform** + **Ansible** across **AWS, Oracle Cloud, and GCP**, automating Helm validation (`helm lint`/`template`), multi-arch GHCR builds (`build-push.yml`), and **Argo CD** GitOps sync; also built EVNTX AWS S3 + EC2 deploy pipelines.',
     usedInProjects: [
-      { id: 'arda', name: 'ARDA', roleInProject: 'Terraform infra provisioning, Ansible node config, WireGuard mesh, GitHub Actions CI & Argo CD' },
+      { id: 'arda', name: 'ARDA', roleInProject: 'Terraform (AWS/OCI/GCP + RDS), Ansible WireGuard/K3s playbooks, GHCR CI & Argo CD GitOps' },
       { id: 'evntx', name: 'EVNTX', roleInProject: 'AWS S3 `Uploader` interface (`internal/infrastructure/storage`), GitHub Actions (`tests.yml`, `docker.yml`, `deploy.yml`)' },
       { id: 'tenome', name: 'Tenome Micro', roleInProject: 'CI workflows (`deploy.yml`, `production-deploy.yml`) building multi-service images & Helm charts' }
     ],
     concepts: [
-      'Declarative multi-cloud VM & network provisioning with Terraform, Ansible & WireGuard',
-      'GitHub Actions test/build automation paired with Argo CD GitOps continuous delivery',
-      'AWS S3 SDK v2 adapters, EC2/Aurora deployment, and Jenkins CI pipeline foundations'
+      'Multi-cloud IaC with Terraform (`aws`, `oci`, `google` -> dynamic Ansible inventory)',
+      'Automated Curve25519 WireGuard mesh, `cert-manager` & Argo CD playbooks in Ansible',
+      'GitHub Actions CI/CD, immutable GHCR container tagging, Vercel edge proxies & AWS S3/EC2/RDS'
     ]
   },
 
@@ -508,14 +508,14 @@ export const skillsData: TechSkill[] = [
   {
     id: 'react-ts',
     name: 'React & TypeScript',
-    aliases: ['react', 'typescript', 'tanstack query', 'zustand', 'redux', 'tailwind'],
+    aliases: ['react', 'typescript', 'tanstack query', 'zustand', 'redux', 'tailwind', 'vercel'],
     category: 'Frontend',
     tier: 'Comfortable',
     summary: 'Modular SPAs with TanStack Query and Zustand paired cleanly to Go REST & WebSocket APIs.',
     whatBuilt:
-      'Built ARDA\'s 4-role Operations Console (`arda-frontend`: React 19, TypeScript, TanStack Query v5, Zustand, WebSocket live review queue, embedded Grafana, 47 Vitest tests) and EVNTX\'s React 19 + TypeScript ticketing SPA (Razorpay checkout, Recharts funnels, `html5-qrcode`) plus this portfolio.',
+      'Built ARDA\'s 4-role Operations Console (`arda.aswinsreeraj.online` on Vercel: React 19, TypeScript, TanStack Query v5, Zustand, live WebSocket review queue, Audit Trail pagination, `/temporal-api` proxy, 47 Vitest tests) and EVNTX\'s React 19 + TypeScript SPA.',
     usedInProjects: [
-      { id: 'arda', name: 'ARDA (Operations Console)', roleInProject: '4-role RBAC console (/platform, /org, /agents, /reviews) with live WS updates, OTel tracing & 47 Vitest specs' },
+      { id: 'arda', name: 'ARDA (Operations Console)', roleInProject: 'Live Vercel 4-role RBAC console with WebSocket queue, `/temporal-api` proxy, OTel tracing & 47 Vitest specs' },
       { id: 'evntx', name: 'EVNTX', roleInProject: 'Feature-modular Attendee/Organizer/Admin React 19 + TypeScript SPA' }
     ],
     concepts: [
